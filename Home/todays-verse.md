@@ -3,17 +3,34 @@
 ## Purpose
 Home must show a Bible verse before the user checks in. Developers for Android and iOS should use this document as the shared source for the verse catalog and selection behavior.
 
-## Content handoff status
+**Status:** The sections below marked **Future enhancement** are not implemented yet. See [Current implementation (shipped)](#current-implementation-shipped) for what Android actually does today, and [#619](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/619) for the tracked work to close the gap.
+
+## Current implementation (shipped)
+
+- **Slots:** MORNING (05:00–11:59), EVENING (12:00–20:59), NIGHT (21:00–04:59), by local hour. Three slots, not the two (morning/evening) described below — this document's slot count has not been reconciled with code yet.
+- **Primary source:** Firebase `daily_verses/{slot}` — one curated verse per slot, admin-managed, no mood-awareness.
+- **Offline/fallback:** when that lookup fails or is empty, the app picks deterministically from `ScriptureAffirmationRepository`'s existing affirmation content (day-of-year + slot as the index) and reformats it as a verse. This is not the dedicated NIV verse catalog described below, and it repeats on the same day-of-year every year.
+- **No shuffle-pool, no repeat-avoidance, and no mood-aware selection** — every user sees the same content for a given slot and day.
+- **Display:** "Today's verse" eyebrow (the slot name itself is not shown to the user), verse text, reference, "Read full chapter" → opens the in-app Bible reader at that passage. Opening counts as `DAILY_VERSE` streak activity; merely displaying it does not.
+- **Eligibility:** unchanged from [Home/README.md](README.md) — shown to Free always; shown to Premium before check-in, without consent, or when the personalized "For your heart today" pick errors.
+
+---
+
+## Future enhancement — mood-aware NIV verse catalog (not yet implemented)
+
+> Everything in this section is the target design, tracked in [#619](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/619). None of it is built yet — see the current implementation above for what actually ships today.
+
+### Content handoff status
 **Initial reference catalogs populated:** 30 default selections and 10 selections for each of the seven Home moods (70 mood assignments). These lists were generated for this feature; they were not supplied by Eve.
 
 **Translation:** NIV. The tables provide passage references and reader navigation fields, not Scripture transcriptions. Resolve exact NIV text from the app's authorized Bible content source and validate each passage before publishing. Do not substitute KJV, paraphrases or generated wording. Bundle/cache retrieved text as permitted by that source so the default card works offline.
 
 When a selection spans multiple verses, show the complete passage with its full reference and allow the card to grow; do not truncate Scripture to fit a fixed-height card. Seed records need `id`, `translation: NIV`, `reference`, `book`, `chapter`, `startVerse`, `endVerse`, `text` and slot/mood pool membership. Table row IDs identify pool entries; deduplicate actual passages by translation/book/chapter/start/end. Default offline fallback: Psalm 46:1, with NIV text retrieved and bundled before release.
 
-## Default verses
+### Default verses
 - Maintain a curated default list, independent of mood, for Today's Verse.
 - Show a verse immediately on Home before today's check-in, including first launch and the next local day.
-- Retain the existing morning/evening rotation. Select from a shuffled cycle of approved default entries, without repeating an entry until the available pool is exhausted; avoid an immediate repeat across cycle boundaries when possible.
+- Two slots — morning and evening. Select from a shuffled cycle of approved default entries, without repeating an entry until the available pool is exhausted; avoid an immediate repeat across cycle boundaries when possible.
 - Keep the selection stable within its local date/time slot across recomposition, navigation and app relaunch. Do not reshuffle on each render.
 - Morning/evening cutoff times must be defined in shared configuration before implementation; use the user's local timezone consistently on both platforms.
 - Bundle or cache approved default verses so Home can display content offline.
@@ -56,7 +73,7 @@ When a selection spans multiple verses, show the complete passage with its full 
 | DEFAULT_30 | EVENING | Zephaniah 3:17 | Zephaniah | 3 | 17 | 17 |
 
 
-## Mood-specific verses
+### Mood-specific verses
 Maintain separate lists for ANXIOUS, DISCOURAGED, OVERWHELMED, OKAY, PEACEFUL, GRATEFUL and UNKNOWN ("I don't know").
 - After today's check-in, a mood-aware verse selection uses the approved list for that mood.
 - Shuffle within that mood's pool and avoid repeats until its pool is exhausted. If only one entry exists, reuse it.
@@ -159,7 +176,7 @@ Maintain separate lists for ANXIOUS, DISCOURAGED, OVERWHELMED, OKAY, PEACEFUL, G
 | GRATEFUL_09 | Psalm 136:1 | Psalm | 136 | 1 | 1 |
 | GRATEFUL_10 | Ephesians 5:20 | Ephesians | 5 | 20 | 20 |
 
-#### UNKNOWN — I don’t know
+#### UNKNOWN — I don't know
 
 | ID | NIV reference | Book | Chapter | Start verse | End verse |
 |---|---|---|---|---|---|
@@ -177,7 +194,7 @@ Maintain separate lists for ANXIOUS, DISCOURAGED, OVERWHELMED, OKAY, PEACEFUL, G
 
 Onboarding uses Happy/Sad in places. Resolve any supplied labels explicitly; do not silently map Happy to Grateful or Sad to Discouraged.
 
-## Plan and consent integration
+### Plan and consent integration
 Preserve existing Home eligibility:
 - Free: Today's Verse before and after check-in.
 - Premium without personalization consent: default Today's Verse before and after check-in.
@@ -185,14 +202,14 @@ Preserve existing Home eligibility:
 
 Mood-based verse selection must respect the existing Premium personalization consent requirement. This document does not add Bible verses as a sixth HeartPick type or replace the existing activity card. For the current layout, a mood-specific verse may be used when a consented, checked-in Premium user falls back to Today's Verse; otherwise use the default list. Broader Free mood-personalization or displaying an additional verse beside the activity card requires an explicit product decision before implementation.
 
-## Display and navigation
+### Target display and navigation
 - Show the verse text, Scripture reference and NIV translation label.
 - Preserve the existing forest card design and "Read full chapter" action.
 - Open the existing Bible reader at the correct chapter and highlight/scroll to the displayed passage.
 - Opening the verse continues to count as DAILY_VERSE streak activity; merely displaying it does not.
 - No AI-generated or paraphrased Scripture text.
 
-## Acceptance criteria
+### Target acceptance criteria
 - [x] Initial reference catalogs include 30 default and 70 mood assignments with stable IDs and reader navigation fields.
 - [ ] Resolve and validate exact NIV text for each distinct passage from the app's authorized Bible source; seed and cache the catalog.
 - [ ] Home shows an approved default verse before check-in without requiring a mood.
@@ -203,4 +220,4 @@ Mood-based verse selection must respect the existing Premium personalization con
 - [ ] New local days, slot changes, mood changes, relaunch and repeat prevention are verified.
 - [ ] Android and iOS use the same catalog and documented selection rules.
 
-Related: [Daily Content Module](Daily%20Content%20Module.md), [Android scheduling #419](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/419), [iOS scheduling #58](https://github.com/Stay-Positive-Organization/StayPositive-IOS/issues/58).
+Related: [Daily Content Module](Daily%20Content%20Module.md), [Android scheduling #419](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/419), [iOS scheduling #58](https://github.com/Stay-Positive-Organization/StayPositive-IOS/issues/58), [reconcile code with this doc #619](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/619).
