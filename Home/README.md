@@ -31,6 +31,7 @@ The main reference for the Stay Positive Home screen: what it contains, in what 
 | [Quotes Home.md](Quotes%20Home.md) | "Words to carry" card, quote of the day, content rules ([quote list](Quotes.md)) |
 | [streaks.md](streaks.md) | Streak icon and Your streak screen |
 | [notifications.md](notifications.md) | Bell, Notifications screen, reminders, copy |
+| [Home Screen Widgets.md](Home%20Screen%20Widgets.md) | Android home-screen widgets (Affirmation, Streak, Verse, Quote) and the Add to Home Screen picker |
 | [journal.md](journal.md) | Journal tab |
 | [privacy-and-safety.md](privacy-and-safety.md) | Consent, data rules, Alex safety |
 | [open-decisions.md](open-decisions.md) | What's still open, and every decision made |
@@ -98,7 +99,7 @@ Full-width banner anchored **above** the bottom navigation (moved from below it 
 | Daily card | Today's Verse | Today's Verse before check-in; For your heart today after |
 | Stories, Words to carry | Yes | Yes |
 | Meditations, Affirmations, Journal, Prayer tabs | Yes, no limits | Yes |
-| Streaks, Notifications | Yes | Yes |
+| Streaks, Notifications, Home screen widgets | Yes | Yes |
 | Reset Routine, Virtual Library, Talk with Alex | Badge → upgrade screen | Yes |
 | Shop Stay Positive (store website) | Yes | Yes |
 | Ad banner on Home and the Journal tab | Yes | No |
