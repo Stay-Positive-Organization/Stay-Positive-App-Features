@@ -3,7 +3,7 @@
 **Status:** V1 product decisions documented. Journal card, editor, and sync proposals are ready for UX review. Design in Figma before implementation.  
 **Feature area:** Journal, Android (Kotlin)  
 **Tracking:** [Android feature issue #604](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/604)  
-**Design:** [Figma › Manifestation Journal V1 (proposal, #604)](https://www.figma.com/design/IICrUhTo29kVu3ANnwPG9H/Stay-Positive-App?node-id=3535-1673), next to Journaling V3
+**Design:** 17 screens in [Figma › Manifestation Journal V1 (proposal, #604)](https://www.figma.com/design/IICrUhTo29kVu3ANnwPG9H/Stay-Positive-App?node-id=3535-1673), next to Journaling V3
 
 ## What we’re building
 
@@ -38,7 +38,10 @@ This is the journal’s landing screen. The entry point, **New page** action, 10
 | Returning visit | Keep **New page** easy to find. Show saved pages, most recently edited first. A page card shows a small preview of the saved canvas, its user-entered title (or “Untitled page”), and the last-edited date. Tapping the card opens the editor. |
 | Free limit reached | Show “10 of 10 free pages” near **New page**, with a short explanation that deleting a page frees a slot. People can still open and edit all ten pages. Don’t redirect them to an upgrade when they tap an existing page. |
 | Offline or sync pending | Show pages already saved on this device. Distinguish “Saved on device” from “Synced” and keep creation and editing available offline within the limit. If a page exists only in the account and is not downloaded, say so rather than showing it as missing. |
-| Delete a page | Open a confirmation from the page’s options. Name the page in the confirmation and explain the deletion scope once synced-copy behavior is finalized. Cancel returns to the same view without changing anything. |
+| Page options | The ⋯ button on a page card opens a sheet with the page preview, title, and save state, then **Open page**, **Rename**, and **Delete page** (in the danger color). |
+| Delete a page | A dialog names the page: “Delete ‘Lisbon in the spring’? This removes its photos, text, and handwriting from this phone and from your account. You can’t undo this.” At the free limit it adds “You’ll have 9 of 10 free pages.” **Cancel** is the filled, default button; **Delete page** is outlined in the danger color. Cancel returns to the same view without changing anything. |
+| Rename a page | Tapping the title in the editor, or **Rename** in page options, opens a sheet with the title field focused and the keyboard open. “Only you see this title. Leave it empty to keep ‘Untitled page’.” **Cancel** and **Save**. |
+| Sync settings | A settings button at the top right of this screen opens **Sync & privacy**: the sync switch (on by default), how many pages are synced or waiting, what stays private, and a note that signing out will ask about pages first. |
 
 **Confirmed: small page previews (Option A).** Keep each preview beside the title and date so people can recognize a collage at a glance. Generate previews from the saved page and show them only inside the owner’s journal. If a preview is unavailable, keep the title and date usable without it.
 
@@ -71,7 +74,7 @@ Handwriting and arranging use the same finger, so they are separate modes. **Wri
 ### Photos and text
 
 - **Add photo** opens the Android photo picker (multiple selection allowed). New photos land in the center, slightly offset from each other, and are selected. Remove location and other EXIF data from saved copies.
-- **Add text** places an empty block in the center with the keyboard open. Tap outside to finish. A selected block offers **Edit text**, 3 sizes, and the same colors as ink. Empty text blocks are removed when deselected.
+- **Add text** places an empty block in the center with the keyboard open. While typing, the block has a dashed outline and a format bar sits above the keyboard: 3 sizes (**Aa** small, medium, large), 4 colors (dark green, forest, gold, clay), and **Done**. Tapping outside also finishes. Empty text blocks are removed when deselected.
 - **Selection bar.** Selecting a photo or text block shows a small bar above it: **Edit text** (text only), **Size & position**, **Bring to front**, **Send to back**, and **Delete**.
 - **Deleting an element** needs no confirmation: it shows a snackbar, “Photo removed · Undo”. **Deleting the page** always asks first: “Delete ‘Untitled page’? This removes its photos, text, and handwriting.” with **Cancel** as the default.
 
@@ -94,6 +97,9 @@ Undo covers every change made since the page was opened: adding, moving, resizin
 | Signed out, or sync off | Status reads **Saved on device**. No upload prompts. |
 | Offline | Edits save on the device; status reads **Sync pending**. Changes upload when the device reconnects, without a prompt. |
 | Sync fails (not offline) | Status reads **Sync pending · Retry**. The local page is unchanged and keeps saving. |
+| Tapping **Sync pending** | A sheet, “Not synced yet”, confirms the page is saved on this phone, says why it hasn’t synced (offline, or the last error in plain words) and when it last synced, and offers **Try again now** and **Sync settings**. |
+| Turning sync off | From **Sync & privacy**. A dialog says new changes will stay on this phone, then asks about pages already in the account: **Keep them in my account** (default) or **Delete them from my account**; pages on the phone aren’t affected. |
+| Signing out | A dialog, “Keep your pages on this phone?”, says how many pages are safe in the account and lists any that haven’t synced, each with a preview and “ONLY ON THIS PHONE”. **Keep on this phone** (default), **Remove from this phone** (danger, with “Removing deletes the N unsynced pages for good”), or **Cancel sign-out**. |
 | Save on device fails (for example, storage full) | A banner that stays until resolved: “Couldn’t save on this device. Your changes are still here; free up some space, then tap Retry.” The page stays open with all edits. If the user taps Back, a dialog offers **Keep editing** (default) or **Leave anyway**, and says which changes would be lost. |
 | Free limit reached | **New page** on the saved-pages screen explains the limit. The editor never blocks editing an existing page. |
 
