@@ -46,19 +46,20 @@ This is the journal’s landing screen. The entry point, **New page** action, 10
 ### Layout
 
 - **Page.** A fixed portrait page in a 3:4 ratio on `warmWhite`, fitted to the screen width. Positions are stored relative to the page, not to the screen, so a page looks the same on any phone and after a restart. Pinch with two fingers to zoom in either mode; two fingers also pan when zoomed.
-- **Top bar.** Back, the page title (“Untitled page” until renamed; tap to rename), **Undo**, **Redo**, and an overflow menu with **Delete page** and **About sync**. Undo and Redo stay in the top bar in both modes, so they never move.
-- **Save state.** A small status line under the title: **Saving…**, **Saved on device**, **Sync pending**, **Synced**, or **Couldn’t save · Retry**. Saving is automatic after every change; there is no Save button and no way to leave without saving.
-- **Bottom toolbar.** Changes with the mode, described below.
+- **Top bar.** Back, a small “MANIFESTATION JOURNAL” label over the page title (“Untitled page” until renamed; tap to rename), the save-state pill, and an overflow menu with **Redo**, **Page items**, **Delete page**, and **About sync**.
+- **Save state.** A pill beside the title: **Saving…**, **Saved**, **Sync pending**, **Synced**, or **Not saved** (with a banner and **Retry**). Saving is automatic after every change; there is no Save button.
+- **Bottom toolbar.** A forest pill, as in the scrapbook reference, whose buttons change with the mode (below). **Undo** is always in it, in the same place in both modes.
+- **Look.** The page is warm dotted paper; photos sit in white print frames and can carry a strip of tape. Headings, cards, and buttons follow Journaling V3 in Figma (Alegreya, Montserrat, Cormorant Garamond pill buttons).
 
 ### Two modes: Arrange and Write
 
-Handwriting and arranging use the same finger, so they are separate modes. A segmented control at the left of the bottom toolbar switches between **Arrange** and **Write**, and the current mode is always visible.
+Handwriting and arranging use the same finger, so they are separate modes. **Write** in the toolbar enters Write mode; **Done** returns to Arrange. While writing, a chip above the page reads “Writing · photos and text stay put”, so the mode is always visible.
 
 | | Arrange (default) | Write |
 | --- | --- | --- |
 | One finger on the canvas | Tap selects a photo or text block; drag moves it; corner handles resize it. Tapping empty space deselects. | Draws a stroke. Never selects or moves photos or text. |
 | Stylus | Same as finger. | Draws. While a stylus is in use, finger touches are ignored for drawing (palm rejection), so a resting hand leaves no marks. |
-| Bottom toolbar | **Add photo**, **Add text**, and the mode switch. | **Pen** and **Eraser**, 3 stroke sizes, 5 ink colors (`text`, `forest`, `goldText`, `danger`, and `warmWhite` for writing on photos), and the mode switch. |
+| Bottom toolbar | **Add photo**, **Add text**, **Write**, **Undo**. | **Pen**, **Eraser**, **Undo**, **Done**, with a palette above it: 3 stroke sizes and 5 ink colors (`text`, `forest`, `goldText`, `danger`, and white for writing on photos). |
 | What can change | Photos and text only. | Strokes only. |
 
 - **New pages open in Arrange**, because adding a photo or text is the most common first step. The last mode used is not remembered between pages.
