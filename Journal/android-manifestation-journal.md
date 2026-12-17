@@ -2,7 +2,8 @@
 
 **Status:** V1 product decisions documented. Journal card, editor, and sync proposals are ready for UX review. Design in Figma before implementation.  
 **Feature area:** Journal, Android (Kotlin)  
-**Tracking:** [Android feature issue #604](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/604)
+**Tracking:** [Android feature issue #604](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/604)  
+**Design:** [Figma › Manifestation Journal V1 (proposal, #604)](https://www.figma.com/design/IICrUhTo29kVu3ANnwPG9H/Stay-Positive-App?node-id=3535-1673), next to Journaling V3
 
 ## What we’re building
 
