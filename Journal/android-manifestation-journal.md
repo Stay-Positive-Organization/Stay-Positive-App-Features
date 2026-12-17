@@ -20,17 +20,17 @@ Manifestation Journal is a private scrapbook for what someone wants to experienc
 
 ## Saved pages: proposed UX for review
 
-This is the journal’s landing screen. The entry point, **New page** action, and 10-page free allowance are already decided. Card previews, page titles, and ordering below are recommendations for review.
+This is the journal’s landing screen. The entry point, **New page** action, 10-page free allowance, and small previews on saved-page cards are confirmed. Page titles and ordering below are recommendations for review.
 
 | State | What people see and can do |
 | --- | --- |
 | First visit | **Manifestation Journal** with an empty state: “Start with a photo, a thought, or a line in your own handwriting.” **New page** opens a blank canvas. |
-| Returning visit | Keep **New page** easy to find. Show saved pages, most recently edited first. A page card uses its user-entered title, or “Untitled page,” plus the last-edited date. Tapping the card opens the editor. |
+| Returning visit | Keep **New page** easy to find. Show saved pages, most recently edited first. A page card shows a small preview of the saved canvas, its user-entered title (or “Untitled page”), and the last-edited date. Tapping the card opens the editor. |
 | Free limit reached | Show “10 of 10 free pages” near **New page**, with a short explanation that deleting a page frees a slot. People can still open and edit all ten pages. Don’t redirect them to an upgrade when they tap an existing page. |
 | Offline or sync pending | Show pages already saved on this device. Distinguish “Saved on device” from “Synced” and keep creation and editing available offline within the limit. If a page exists only in the account and is not downloaded, say so rather than showing it as missing. |
 | Delete a page | Open a confirmation from the page’s options. Name the page in the confirmation and explain the deletion scope once synced-copy behavior is finalized. Cancel returns to the same view without changing anything. |
 
-**Open design choice: previews.** An in-app mini preview would help people recognize a photo collage or handwritten page at a glance. A title-and-date card is quieter and keeps page content out of the landing view. Neither option should expose content outside the signed-in journal. The editor stays unchanged either way.
+**Confirmed: small page previews (Option A).** Keep each preview beside the title and date so people can recognize a collage at a glance. Generate previews from the saved page and show them only inside the owner’s journal. If a preview is unavailable, keep the title and date usable without it.
 
 ## Free allowance
 
