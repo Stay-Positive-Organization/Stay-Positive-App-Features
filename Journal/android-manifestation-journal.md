@@ -1,6 +1,6 @@
 # Android Manifestation Journal
 
-**Status:** V1 product decisions documented. Design in Figma before implementation.  
+**Status:** V1 product decisions documented. Journal card, editor, and sync proposals are ready for UX review. Design in Figma before implementation.  
 **Feature area:** Journal, Android (Kotlin)  
 **Tracking:** [Android feature issue #604](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/604)
 
@@ -18,6 +18,15 @@ Manifestation Journal is a private scrapbook for what someone wants to experienc
 
 **Example:** Someone adds a photo of a place they want to visit, drags it beside a typed paragraph, and handwrites a note underneath. They can leave the editor while offline, then reopen that page from their saved pages without losing their arrangement.
 
+## Journal card: proposed UX for review
+
+| Item | Proposal |
+| --- | --- |
+| Placement | Full-width card directly under **New entry**, above the **Explore prompts** and **Talk it through** cards. The seasonal journey card and the entry list do not move. |
+| Content | Title **Manifestation Journal**, description “Create a page with photos, handwriting, and text.” and a small collage line icon. After the first save, the description changes to a page count, such as “3 pages”. |
+| Style | `surface` card with a `line` outline, so it reads as a destination rather than a second **New entry** button. Free and Premium users see the same card; no 🔒 badge. |
+| Separation | Manifestation pages never appear in the month-grouped entry list, and regular entries never appear in the journal. |
+
 ## Saved pages: proposed UX for review
 
 This is the journal’s landing screen. The entry point, **New page** action, 10-page free allowance, and small previews on saved-page cards are confirmed. Page titles and ordering below are recommendations for review.
@@ -31,6 +40,70 @@ This is the journal’s landing screen. The entry point, **New page** action, 10
 | Delete a page | Open a confirmation from the page’s options. Name the page in the confirmation and explain the deletion scope once synced-copy behavior is finalized. Cancel returns to the same view without changing anything. |
 
 **Confirmed: small page previews (Option A).** Keep each preview beside the title and date so people can recognize a collage at a glance. Generate previews from the saved page and show them only inside the owner’s journal. If a preview is unavailable, keep the title and date usable without it.
+
+## Editor: proposed UX for review
+
+### Layout
+
+- **Page.** A fixed portrait page in a 3:4 ratio on `warmWhite`, fitted to the screen width. Positions are stored relative to the page, not to the screen, so a page looks the same on any phone and after a restart. Pinch with two fingers to zoom in either mode; two fingers also pan when zoomed.
+- **Top bar.** Back, the page title (“Untitled page” until renamed; tap to rename), **Undo**, **Redo**, and an overflow menu with **Delete page** and **About sync**. Undo and Redo stay in the top bar in both modes, so they never move.
+- **Save state.** A small status line under the title: **Saving…**, **Saved on device**, **Sync pending**, **Synced**, or **Couldn’t save · Retry**. Saving is automatic after every change; there is no Save button and no way to leave without saving.
+- **Bottom toolbar.** Changes with the mode, described below.
+
+### Two modes: Arrange and Write
+
+Handwriting and arranging use the same finger, so they are separate modes. A segmented control at the left of the bottom toolbar switches between **Arrange** and **Write**, and the current mode is always visible.
+
+| | Arrange (default) | Write |
+| --- | --- | --- |
+| One finger on the canvas | Tap selects a photo or text block; drag moves it; corner handles resize it. Tapping empty space deselects. | Draws a stroke. Never selects or moves photos or text. |
+| Stylus | Same as finger. | Draws. While a stylus is in use, finger touches are ignored for drawing (palm rejection), so a resting hand leaves no marks. |
+| Bottom toolbar | **Add photo**, **Add text**, and the mode switch. | **Pen** and **Eraser**, 3 stroke sizes, 5 ink colors (`text`, `forest`, `goldText`, `danger`, and `warmWhite` for writing on photos), and the mode switch. |
+| What can change | Photos and text only. | Strokes only. |
+
+- **New pages open in Arrange**, because adding a photo or text is the most common first step. The last mode used is not remembered between pages.
+- **Eraser removes whole strokes** it touches, never photos or text. Erasing can be undone.
+- **Strokes sit above photos** so people can write on a photo. Text blocks and photos can be layered with **Bring to front** and **Send to back**.
+- **Option for review:** let a stylus always write, even in Arrange, while a finger arranges. This is faster for stylus users but harder to explain, so the V1 recommendation is explicit modes only.
+
+### Photos and text
+
+- **Add photo** opens the Android photo picker (multiple selection allowed). New photos land in the center, slightly offset from each other, and are selected. Remove location and other EXIF data from saved copies.
+- **Add text** places an empty block in the center with the keyboard open. Tap outside to finish. A selected block offers **Edit text**, 3 sizes, and the same colors as ink. Empty text blocks are removed when deselected.
+- **Selection bar.** Selecting a photo or text block shows a small bar above it: **Edit text** (text only), **Size & position**, **Bring to front**, **Send to back**, and **Delete**.
+- **Deleting an element** needs no confirmation: it shows a snackbar, “Photo removed · Undo”. **Deleting the page** always asks first: “Delete ‘Untitled page’? This removes its photos, text, and handwriting.” with **Cancel** as the default.
+
+### Undo
+
+Undo covers every change made since the page was opened: adding, moving, resizing, layering, editing text, deleting, drawing a stroke, and erasing. Undoing a stroke removes only that stroke; nearby photos and text stay where they are. History clears when the user leaves the page.
+
+### Accessible alternatives to drag and resize
+
+- **Size & position** opens a bottom sheet with arrow buttons to nudge the selected element (small and large steps), **Bigger** and **Smaller** buttons, and the layer actions. Every action is a button, so it works with TalkBack, Switch Access, and without precise gestures.
+- **Page items.** An entry in the overflow menu lists every photo and text block in order. Selecting one selects it on the canvas and opens **Size & position**, so people can reach elements without hunting for them.
+- **TalkBack labels.** Photos: “Photo 2 of 4”. Text blocks read their text. Handwriting reads as “Handwriting” as a single item; it can’t be read aloud, which the team accepts for V1.
+- All toolbar targets are at least 48 dp. Selection handles have a 48 dp touch area even though they are drawn smaller.
+
+### Saving, sync, and failures
+
+| Situation | What people see |
+| --- | --- |
+| First save while signed in, sync on | A one-time bottom sheet before anything uploads: “Your pages sync privately to your account, so they’re safe if you change phones. Photos, text, and handwriting are included. Only you can see them.” **Continue** keeps sync on; **Keep on this device** turns it off. Either way the page is already saved on the device. |
+| Signed out, or sync off | Status reads **Saved on device**. No upload prompts. |
+| Offline | Edits save on the device; status reads **Sync pending**. Changes upload when the device reconnects, without a prompt. |
+| Sync fails (not offline) | Status reads **Sync pending · Retry**. The local page is unchanged and keeps saving. |
+| Save on device fails (for example, storage full) | A banner that stays until resolved: “Couldn’t save on this device. Your changes are still here; free up some space, then tap Retry.” The page stays open with all edits. If the user taps Back, a dialog offers **Keep editing** (default) or **Leave anyway**, and says which changes would be lost. |
+| Free limit reached | **New page** on the saved-pages screen explains the limit. The editor never blocks editing an existing page. |
+
+### Sync and account decisions: recommendations for review
+
+These are still open. Each recommendation avoids losing anyone’s work silently.
+
+- **Turning sync off:** stop uploads. Keep the copies already in the account and ask once: **Keep synced copies** (default) or **Delete synced copies**. Local pages are never touched.
+- **Edits on two devices:** if the same page changed on both devices, keep both versions. The second one is saved as a new page called “[Title] (copy from [device])” and does not count toward the free limit until the user keeps it.
+- **Sign-out:** ask whether to keep the pages on this device or remove them. Pages that haven’t synced yet are named in the prompt.
+- **Account deletion:** delete every synced copy along with the account and remove local pages, as with other journal content.
+- **Per-page limits:** up to 12 photos a page, each downscaled to 2048 px on its longest side. Premium allowance to be decided separately.
 
 ## Free allowance
 
