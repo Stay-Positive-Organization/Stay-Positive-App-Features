@@ -18,6 +18,20 @@ Manifestation Journal is a private scrapbook for what someone wants to experienc
 
 **Example:** Someone adds a photo of a place they want to visit, drags it beside a typed paragraph, and handwrites a note underneath. They can leave the editor while offline, then reopen that page from their saved pages without losing their arrangement.
 
+## Saved pages: proposed UX for review
+
+This is the journal’s landing screen. The entry point, **New page** action, and 10-page free allowance are already decided. Card previews, page titles, and ordering below are recommendations for review.
+
+| State | What people see and can do |
+| --- | --- |
+| First visit | **Manifestation Journal** with an empty state: “Start with a photo, a thought, or a line in your own handwriting.” **New page** opens a blank canvas. |
+| Returning visit | Keep **New page** easy to find. Show saved pages, most recently edited first. A page card uses its user-entered title, or “Untitled page,” plus the last-edited date. Tapping the card opens the editor. |
+| Free limit reached | Show “10 of 10 free pages” near **New page**, with a short explanation that deleting a page frees a slot. People can still open and edit all ten pages. Don’t redirect them to an upgrade when they tap an existing page. |
+| Offline or sync pending | Show pages already saved on this device. Distinguish “Saved on device” from “Synced” and keep creation and editing available offline within the limit. If a page exists only in the account and is not downloaded, say so rather than showing it as missing. |
+| Delete a page | Open a confirmation from the page’s options. Name the page in the confirmation and explain the deletion scope once synced-copy behavior is finalized. Cancel returns to the same view without changing anything. |
+
+**Open design choice: previews.** An in-app mini preview would help people recognize a photo collage or handwritten page at a glance. A title-and-date card is quieter and keeps page content out of the landing view. Neither option should expose content outside the signed-in journal. The editor stays unchanged either way.
+
 ## Free allowance
 
 Free users can save **10 pages**. Photos, typed text, handwriting, offline editing, and private sync are available within that allowance. At the limit, explain why **New page** cannot create an 11th saved page; do not lock, hide, or remove existing pages. Users can still open, edit, and delete saved pages. Premium allowance and any per-page photo or storage limits are not finalized.
