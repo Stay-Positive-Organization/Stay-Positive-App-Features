@@ -1,53 +1,38 @@
 # Android Community Circles
 
-**Status:** Proposed first release, ready for UX exploration. Implementation starts after design review.  
+**Status:** Product decisions updated December 18, 2026. Clickable UX review is next; implementation has not started.  
 **Feature area:** Community, Android (Kotlin)  
 **Tracking:** [Android community planning issue #620](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/620)
 
-## The retention bet
+## Product direction
 
-Give people a small group they want to come back to, not an empty feed or another place to scroll. Start with a **7-day gratitude challenge** in an invite-only Circle. A prompt gives members something to reflect on; a reply gives them a reason to come back. Validate that loop before adding a feed, friend graph, or more content formats.
+A Circle is a private, invite-only group, not an activity type. Members of the same Circle can share from any Stay Positive activity they choose, such as an affirmation, a journal excerpt, a Bible verse, or a challenge milestone. There are no Stories, public feeds, or automatic activity posts. Use seven daily gratitude prompts to test the retention loop, not to restrict what Circles can do.
 
-## What a member does
+## Entry, profile, and membership
 
-1. **Set up a basic profile.** Reuse the existing photo and add a short bio. No public people directory in the pilot. The design must state which fields are visible to accepted co-members.
-2. **Join a Circle.** Receive and accept an invitation into a small, private group. Pending invites do not grant access. The owner can invite or remove members, and members can leave. There is no need to add anyone as a friend first.
-3. **Open today’s prompt.** Example: “What’s one small thing you’re grateful for today?” A prompt is a starting point for reflection, not a posting requirement. Show the current prompt and its thread, plus a way to revisit previous days agreed in UX.
-4. **Choose what to share.** Select **Done privately** to record completion without publishing a response or completion to the group, or **Share to this circle** to preview exactly what will be visible and confirm. A member can also choose an existing Bible verse in the reader and **Share to Circle** with an optional note.
-5. **Encourage each other.** Circle members can reply or react to shared items. Keep discussion under the prompt or share rather than adding a separate group chat. Allow members to delete their own shares/comments, report harmful content, and block a person.
+- Add a **Community Circles** card on Home; leave the existing bottom navigation unchanged. The landing screen offers **Create a circle** and **Join with an invite**. Show existing Circles when present.
+- The creator names the Circle and does not have to choose a template. Reuse the existing profile photo and add a short bio, with visible fields labeled in UX. No public member directory or friendship prerequisite.
+- An invite must be accepted before access is granted. Only the creator can invite by default. The creator can grant or revoke **Can invite** for individual members without granting other admin powers. Handle pending, expired, and revoked invites, plus leaving and removing members.
 
-An example: Eve and a friend accept a gratitude Circle invite. Eve taps **Done privately** and nothing about that check-in is posted. Her friend deliberately shares a reflection, and Eve can reply. Someone who knows either person but has not joined the Circle sees neither post nor reply.
+## Sharing and discussion
 
-## Two distinct kinds of connections
+1. A member can finish or save an activity privately, or deliberately select **Share to Circle**. Select the destination Circle, then choose an **Excerpt** or the **Whole entry**, where applicable, without changing the private original.
+2. Preview the exact content and audience before **every** post. **Current members only** is the default: limit access to people who were members when the post was shared and are still active. The author can explicitly choose **Current and future members**. New invitations never broaden older current-members-only posts.
+3. **This entry only** is the default sharing preference. **This month** and **Future entries for this activity** remember the Circle and offer the sharing flow for later entries in that activity, through the end of the month or until turned off. These settings never publish, carry over a prior excerpt, or share past entries. The member must preview and confirm each share and can always keep an entry private. Turning a preference off does not remove older posts.
+4. A podcast episode is a shareable post: paste an episode link and optionally add a takeaway or discussion question. Members can open the episode externally and discuss it in comments. No connected podcast account, listening-history import, or automatic posting.
+5. Active members who can see a post can comment or react. Authors can edit or delete their own posts. Edits affect only the shared copy. Deleting the post removes the discussion from the Circle without deleting the private original. Preserve the post’s audience when editing text.
 
-| Connection | What creates it | What it grants |
-| --- | --- | --- |
-| Circle membership (v1) | Each person accepts an invite into a Circle. | Active membership to see and participate in that Circle. It does not make all members friends. |
-| Mutual friendship (later) | One person requests, the other accepts; one mutual relationship. | Each person can choose to share explicitly with friends. It does not grant access to a Circle, private notes, or activity by default. |
+## Privacy and release gates
 
-The current design direction is **Circle first, mutual friends later**, superseding earlier one-way following and follower-feed proposals for the first release. One accepted request would form the mutual connection; users would not have to follow each other separately. Model the two connections independently; the pilot does not require a graph database.
+- Treat posts as separate copies, never as a link to a private source. Apply membership and post audience checks to reads, writes, comments, reactions, links, notifications, and caches. Pending invites, booted members, and former members must not have access. Never expose content or comment previews to an ineligible audience.
+- Design and verify report, block, account removal, participation eligibility, moderation permissions, notification privacy, and membership changes before release. Keep report details confidential. Resolve same-Circle blocking, rejoin access and owner handoff explicitly before implementation.
+- Mutual friendship is a separate, later feature. One accepted request would form a mutual connection but would not expose Circle-only or private content. No DMs, public rankings, or auto-shared progress in v1.
 
-## Privacy and safety boundaries
+## Figma: next deliverable
 
-- Circle content is visible only to active members of the chosen Circle. Preview the audience and the exact content before each share. A pending invitation, following someone, or having a link is not enough.
-- Never publish from private journals, prayers, notes, listening/reading history, streaks, or Bingo by default. Nothing is silently posted when a challenge day is completed. Do not expose the original source note or a reference that would open it.
-- Treat shared content as a deliberate, deletable copy. Agree in UX what happens to replies when a post is removed and how content is handled on account deletion; do not expose it to former members or outside the Circle.
-- Enforce authorization on the backend for reads, writes, nested records and delivery; do not rely on the Android UI. Replicate the same access controls in notifications, opening links, authenticated cache and account switching.
-- Before the pilot, define and verify block behavior between people in the same Circle, report confidentiality, who reviews reports, account and content removal, participation eligibility, and notification privacy. Keep the pilot invite-only and do not broaden access while any of these are unresolved. Route reports without making report details visible to Circle members.
+Prototype **Home card → Create or join → Select activity to share → Excerpt or whole entry → Preview and choose audience → Share → Discuss**. Include a podcast-link example and show post edit/delete, creator invitation delegation, and the private path for an activity with a saved preference. The four-screen chat mockup is a starting point, not a completed clickable Figma prototype.
 
-## Figma: design first
-
-- Reuse the existing profile photo and edit-profile patterns. Mock up bio editing, Circle discovery **via invite** rather than public search, pending/accepted/expired states, and a first-run empty state.
-- Prototype `Invite → Accept → Open today’s prompt → Done privately or Share → Reply`, plus the Bible reader share-to-circle flow and a preview naming the specific Circle.
-- Cover loading/offline, private vs shared status, no-members/no-replies, leave/remove/expired invite, report/block/delete, notifications and accessibility. Resolve which profile fields or older Circle posts new members can see, notification defaults, group size, time zone/day boundaries, participation rules, and owner handoff before implementation.
-- Review clickable screens with Evelise. Then agree on the Firestore contract and split backend and Android implementation. The Figma file is a design-task deliverable; this document does not claim mockups exist yet.
-
-## What can wait
-
-- **More ways to do things together:** shared Bible studies with one passage and discussion prompt; invite someone to try a meditation; chapters and spoiler-safe replies in book circles.
-- **Book progress and competition:** let members choose to show that they finished. Explore friendly races only as opt-in; no automatic progress or default public rankings.
-- **Other shares:** member-written quotes and affirmations, chosen podcast or book recommendations, and deliberately selected streak/Bingo wins. Never automatically post activity.
-- **Social expansion:** mutual friend requests and direct sharing after the pilot; no public feed, DMs, automatic activity feed, or public leaderboard in v1.
+Cover TalkBack and text scaling, invite errors, posting failure/offline, empty states, and audience changes. In the review, check that a new member sees a post marked for future members but not a current-members-only post, that an excerpt today does not expose the full next entry, and that a podcast discussion does not expose listening history. Review the clickable UX under [#628](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/628) before implementing backend and Android work.
 
 ## How we’ll test retention
 
@@ -61,4 +46,4 @@ Compare the same seven prompts with Circles vs a solo challenge. Agree on cohort
 - [QA: privacy and moderation release gate (#631)](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/631)
 - [Pilot: week-two return compared with solo (#632)](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/632)
 - [Later: mutual friends and direct sharing (#633)](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/633)
-- [Later: Bible studies, meditations and book circles (#634)](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/634)
+- [Later: dedicated Bible study, meditation and book-circle experiences (#634)](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/634)
