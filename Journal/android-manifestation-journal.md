@@ -105,11 +105,11 @@ These are still open. Each recommendation avoids losing anyone’s work silently
 - **Edits on two devices:** if the same page changed on both devices, keep both versions. The second one is saved as a new page called “[Title] (copy from [device])” and does not count toward the free limit until the user keeps it.
 - **Sign-out:** ask whether to keep the pages on this device or remove them. Pages that haven’t synced yet are named in the prompt.
 - **Account deletion:** delete every synced copy along with the account and remove local pages, as with other journal content.
-- **Per-page limits:** up to 12 photos a page, each downscaled to 2048 px on its longest side. Premium allowance to be decided separately.
+- **Per-page limits:** up to 12 photos a page, each downscaled to 2048 px on its longest side. The per-page photo and storage limits still need product confirmation.
 
-## Free allowance
+## Free and Premium allowances
 
-Free users can save **10 pages**. Photos, typed text, handwriting, offline editing, and private sync are available within that allowance. At the limit, explain why **New page** cannot create an 11th saved page; do not lock, hide, or remove existing pages. Users can still open, edit, and delete saved pages. Premium allowance and any per-page photo or storage limits are not finalized.
+Free users can save **10 pages**. Photos, typed text, handwriting, offline editing, and private sync are available within that allowance. At the limit, explain why **New page** cannot create an 11th saved page; do not lock, hide, or remove existing pages. Users can still open, edit, and delete saved pages. **Premium users can save unlimited pages**, with no page-count cap. Per-page photo and storage limits are separate and are not finalized.
 
 ## Privacy and release checks
 
