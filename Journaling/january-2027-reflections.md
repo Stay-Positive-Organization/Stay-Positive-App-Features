@@ -6,18 +6,18 @@
 
 ## Journal flow
 
-- In January, the existing seasonal slot on the **Journal** tab shows **January Reflections** beneath Explore prompts and Talk it through. Card copy: “A little space to begin again, one reflection at a time.” Do not replace the normal New entry editor or the separate Manifestation Journal, and do not change main Home.
+- In January, the existing seasonal slot on the **Journal** tab shows **January Reflections** beneath Explore prompts and Talk it through. Use the **A New Chapter** campaign headline with the **January Reflections** feature name and the invitation “Make a little space for what comes next.” Do not replace the normal New entry editor or the separate Manifestation Journal, and do not change main Home.
 - Fresh: **Start Day 1**. In progress: **Continue Day {n}**, where n is the lowest incomplete prompt (restore a matching draft). Complete: **Read my reflections**. All states show the count of distinct completed days and **See all 31 prompts**.
 - The prompt list displays the prompt’s assigned January date, prompt, and Not started / Draft / Completed state with text and icon. A Today label is a pointer, not a lock. All 31 can be opened in any order; no streaks, submission deadline, required minimum length, or missed-day penalties. This is separate from the Bingo, Affirmations, and Bible Study campaigns.
 - Reuse the existing private Journal editor with a prompt heading, optional mood/dictation under existing rules, draft autosave, and **Only you can see your entries**. The first save button is **Save Entry**; disable completion for empty/whitespace text. Existing saved entries use **Save changes**. Failed save preserves text and offers retry; it does not mark complete.
 
-## January theme: Fresh Page
+## January theme: A New Chapter
 
-- Use cool sage, pale blue-green paper, and evergreen ink for the seasonal card, prompt list, writing field and save confirmation. Reuse the Stay Positive Journal notebook icon as the small decoration. No Christmas sprig, stars or peach-and-gold holiday trim. Keep the rest of the Journal tab and bottom navigation unchanged.
+- Give the January card its own editorial theme: a midnight-blue cover, an open cream-paper journal marked **Chapter 01**, a ribbon bookmark and ruled pages. Carry the chapter marker, cream writing paper and pale ink-blue background through the prompt list and editor. No Christmas sprig, stars or holiday trim. Keep the rest of the Journal tab and bottom navigation unchanged. The open journal is decorative and should be hidden from assistive technology.
 
 ## Saved animation and month completion
 
-- After the first confirmed durable save for a prompt, show **Reflection saved.** and “You made a little space for yourself today.” An existing Journal check settles while a short sage ink line draws in under it (~650 ms, one time), then holds. Play only for a newly completed prompt, not draft autosave, re-edit, reopen, sync, duplicate taps, retries after an already committed write, or resaving a deleted-and-recreated prompt that was already celebrated. Keep the confirmation visible and navigable immediately, not gated on the animation.
+- After the first confirmed durable save for a prompt, show **Reflection saved.** and “You made a little space for yourself today.” A cream journal page turns and settles on **Reflection saved** (~650 ms, one time), then holds. The visible confirmation remains independent of the decorative page motion. Play only for a newly completed prompt, not draft autosave, re-edit, reopen, sync, duplicate taps, retries after an already committed write, or resaving a deleted-and-recreated prompt that was already celebrated. Keep the confirmation visible and navigable immediately, not gated on the animation.
 - **Back to January Reflections** shows the updated prompt list. **Done** returns to the Journal tab with the entry in history. Reduce Motion shows the final check and line immediately. No sound by default; the win still makes sense without motion. Announce the existing saved confirmation once to TalkBack/VoiceOver.
 - After completing the 31st distinct day, use the same short movement and a separate headline: **A month of reflections, written down.** Companion line: “Come back to these pages whenever you want to remember how you began.” **Read my reflections** opens the January entries in prompt order. Never present month completion as a requirement.
 
