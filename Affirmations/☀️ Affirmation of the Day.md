@@ -4,6 +4,10 @@
 **Status:** Planned
 **Feature Area:** Affirmations
 
+## Seasonal campaigns
+
+- [January 2027 · New Beginnings](january-2027-affirmations.md): V3 card, date mapping, and the shared catalog.
+
 ## Overview
 
 The Affirmation of the Day feature presents users with one featured affirmation each day.
