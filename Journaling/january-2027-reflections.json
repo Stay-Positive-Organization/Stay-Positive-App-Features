@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "journeyId": "january-reflections-2027",
+  "contentVersion": 1,
+  "locale": "en-US",
+  "title": "January Reflections",
+  "theme": "New Beginnings",
+  "activeWindow": {
+    "startInclusive": "2027-01-01",
+    "endExclusive": "2027-02-01",
+    "basis": "device-local-date"
+  },
+  "days": [
+    {
+      "id": "jan2027-reflect-01",
+      "day": 1,
+      "displayDate": "2027-01-01",
+      "prompt": "What’s one small beginning you want to make room for this month?"
+    },
+    {
+      "id": "jan2027-reflect-02",
+      "day": 2,
+      "displayDate": "2027-01-02",
+      "prompt": "What from last year do you want to carry with you on purpose?"
+    },
+    {
+      "id": "jan2027-reflect-03",
+      "day": 3,
+      "displayDate": "2027-01-03",
+      "prompt": "What would a good first step look like if it only had to take five minutes?"
+    },
+    {
+      "id": "jan2027-reflect-04",
+      "day": 4,
+      "displayDate": "2027-01-04",
+      "prompt": "When have you started over before, and what helped you find your footing?"
+    },
+    {
+      "id": "jan2027-reflect-05",
+      "day": 5,
+      "displayDate": "2027-01-05",
+      "prompt": "What word would you like to guide this season, and why?"
+    },
+    {
+      "id": "jan2027-reflect-06",
+      "day": 6,
+      "displayDate": "2027-01-06",
+      "prompt": "Where would you like to invite God into your plans this month?"
+    },
+    {
+      "id": "jan2027-reflect-07",
+      "day": 7,
+      "displayDate": "2027-01-07",
+      "prompt": "What can you leave unfinished today without letting it define the day?"
+    },
+    {
+      "id": "jan2027-reflect-08",
+      "day": 8,
+      "displayDate": "2027-01-08",
+      "prompt": "Which part of your morning would feel better with a little more room?"
+    },
+    {
+      "id": "jan2027-reflect-09",
+      "day": 9,
+      "displayDate": "2027-01-09",
+      "prompt": "Think of a promise you kept to yourself. What helped you follow through?"
+    },
+    {
+      "id": "jan2027-reflect-10",
+      "day": 10,
+      "displayDate": "2027-01-10",
+      "prompt": "What can you make easier to begin by getting one thing ready tonight?"
+    },
+    {
+      "id": "jan2027-reflect-11",
+      "day": 11,
+      "displayDate": "2027-01-11",
+      "prompt": "When do you feel most like yourself? What’s usually happening around you?"
+    },
+    {
+      "id": "jan2027-reflect-12",
+      "day": 12,
+      "displayDate": "2027-01-12",
+      "prompt": "What could you say no to this week so you have room for a yes that matters?"
+    },
+    {
+      "id": "jan2027-reflect-13",
+      "day": 13,
+      "displayDate": "2027-01-13",
+      "prompt": "What does an ordinary, sustainable day look like for you?"
+    },
+    {
+      "id": "jan2027-reflect-14",
+      "day": 14,
+      "displayDate": "2027-01-14",
+      "prompt": "What brought more energy than it took this week?"
+    },
+    {
+      "id": "jan2027-reflect-15",
+      "day": 15,
+      "displayDate": "2027-01-15",
+      "prompt": "What’s one decision you’d like to bring to God in prayer?"
+    },
+    {
+      "id": "jan2027-reflect-16",
+      "day": 16,
+      "displayDate": "2027-01-16",
+      "prompt": "Where have you mistaken moving quickly for moving in the right direction?"
+    },
+    {
+      "id": "jan2027-reflect-17",
+      "day": 17,
+      "displayDate": "2027-01-17",
+      "prompt": "If you gave yourself the same grace you offer a friend, what would change?"
+    },
+    {
+      "id": "jan2027-reflect-18",
+      "day": 18,
+      "displayDate": "2027-01-18",
+      "prompt": "What did you handle differently this month than you might have last year?"
+    },
+    {
+      "id": "jan2027-reflect-19",
+      "day": 19,
+      "displayDate": "2027-01-19",
+      "prompt": "Who makes it easier for you to be honest about how you’re doing?"
+    },
+    {
+      "id": "jan2027-reflect-20",
+      "day": 20,
+      "displayDate": "2027-01-20",
+      "prompt": "What’s one choice you can make without needing the rest of the plan?"
+    },
+    {
+      "id": "jan2027-reflect-21",
+      "day": 21,
+      "displayDate": "2027-01-21",
+      "prompt": "What small kindness could you offer without stretching yourself too thin?"
+    },
+    {
+      "id": "jan2027-reflect-22",
+      "day": 22,
+      "displayDate": "2027-01-22",
+      "prompt": "What were you doing the last time you lost track of time in a good way?"
+    },
+    {
+      "id": "jan2027-reflect-23",
+      "day": 23,
+      "displayDate": "2027-01-23",
+      "prompt": "What’s something good you almost missed because it felt ordinary?"
+    },
+    {
+      "id": "jan2027-reflect-24",
+      "day": 24,
+      "displayDate": "2027-01-24",
+      "prompt": "What would you like to ask God for help with this week?"
+    },
+    {
+      "id": "jan2027-reflect-25",
+      "day": 25,
+      "displayDate": "2027-01-25",
+      "prompt": "Which thing on your list is ready to let go of, and which one still matters?"
+    },
+    {
+      "id": "jan2027-reflect-26",
+      "day": 26,
+      "displayDate": "2027-01-26",
+      "prompt": "What part of January surprised you, and what did it show you?"
+    },
+    {
+      "id": "jan2027-reflect-27",
+      "day": 27,
+      "displayDate": "2027-01-27",
+      "prompt": "What’s one small win you could thank yourself or someone else for?"
+    },
+    {
+      "id": "jan2027-reflect-28",
+      "day": 28,
+      "displayDate": "2027-01-28",
+      "prompt": "What do you want to do a little less of next month? What would you do with that time?"
+    },
+    {
+      "id": "jan2027-reflect-29",
+      "day": 29,
+      "displayDate": "2027-01-29",
+      "prompt": "What has changed in the way you talk to yourself since the month began?"
+    },
+    {
+      "id": "jan2027-reflect-30",
+      "day": 30,
+      "displayDate": "2027-01-30",
+      "prompt": "Write a short thank-you to God for one moment you want to remember."
+    },
+    {
+      "id": "jan2027-reflect-31",
+      "day": 31,
+      "displayDate": "2027-01-31",
+      "prompt": "What’s one thing you want to keep doing, even when January is over?"
+    }
+  ]
+}
