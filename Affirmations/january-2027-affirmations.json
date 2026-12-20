@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "setId": "new-beginnings-affirmations-2027-01",
+  "contentVersion": 1,
+  "locale": "en-US",
+  "theme": "New Beginnings",
+  "dateBasis": "device-local-calendar-date",
+  "activeWindow": {
+    "startInclusive": "2027-01-01",
+    "endExclusive": "2027-02-01"
+  },
+  "entries": [
+    {
+      "id": "jan2027-affirmation-01",
+      "date": "2027-01-01",
+      "text": "God’s grace meets me as I begin again."
+    },
+    {
+      "id": "jan2027-affirmation-02",
+      "date": "2027-01-02",
+      "text": "I start where I am, with what I have."
+    },
+    {
+      "id": "jan2027-affirmation-03",
+      "date": "2027-01-03",
+      "text": "I welcome this new season with an open heart."
+    },
+    {
+      "id": "jan2027-affirmation-04",
+      "date": "2027-01-04",
+      "text": "God is with me in the quiet work of starting over."
+    },
+    {
+      "id": "jan2027-affirmation-05",
+      "date": "2027-01-05",
+      "text": "I give myself room to learn as I go."
+    },
+    {
+      "id": "jan2027-affirmation-06",
+      "date": "2027-01-06",
+      "text": "I can begin with one small, faithful step."
+    },
+    {
+      "id": "jan2027-affirmation-07",
+      "date": "2027-01-07",
+      "text": "I receive rest as a gift from God."
+    },
+    {
+      "id": "jan2027-affirmation-08",
+      "date": "2027-01-08",
+      "text": "I keep the promises I make to myself with care."
+    },
+    {
+      "id": "jan2027-affirmation-09",
+      "date": "2027-01-09",
+      "text": "I make time for what helps me feel grounded."
+    },
+    {
+      "id": "jan2027-affirmation-10",
+      "date": "2027-01-10",
+      "text": "I ask for help when I need it."
+    },
+    {
+      "id": "jan2027-affirmation-11",
+      "date": "2027-01-11",
+      "text": "I notice the good that’s already growing in my life."
+    },
+    {
+      "id": "jan2027-affirmation-12",
+      "date": "2027-01-12",
+      "text": "I give my attention to one thing at a time."
+    },
+    {
+      "id": "jan2027-affirmation-13",
+      "date": "2027-01-13",
+      "text": "I speak to myself with the kindness I offer others."
+    },
+    {
+      "id": "jan2027-affirmation-14",
+      "date": "2027-01-14",
+      "text": "God sees the effort no one else sees."
+    },
+    {
+      "id": "jan2027-affirmation-15",
+      "date": "2027-01-15",
+      "text": "I bring my uncertainty to God in prayer."
+    },
+    {
+      "id": "jan2027-affirmation-16",
+      "date": "2027-01-16",
+      "text": "I can feel nervous and still move forward."
+    },
+    {
+      "id": "jan2027-affirmation-17",
+      "date": "2027-01-17",
+      "text": "God gives me grace for the next step. I trust Him to guide me one day at a time."
+    },
+    {
+      "id": "jan2027-affirmation-18",
+      "date": "2027-01-18",
+      "text": "I make space for peace before I respond."
+    },
+    {
+      "id": "jan2027-affirmation-19",
+      "date": "2027-01-19",
+      "text": "I’m learning to tell the difference between what matters and what feels urgent."
+    },
+    {
+      "id": "jan2027-affirmation-20",
+      "date": "2027-01-20",
+      "text": "I honor my limits and let my yes be honest."
+    },
+    {
+      "id": "jan2027-affirmation-21",
+      "date": "2027-01-21",
+      "text": "I trust that God is near, even when I feel unsure."
+    },
+    {
+      "id": "jan2027-affirmation-22",
+      "date": "2027-01-22",
+      "text": "I make room for joy in ordinary moments."
+    },
+    {
+      "id": "jan2027-affirmation-23",
+      "date": "2027-01-23",
+      "text": "I share encouragement when someone needs it."
+    },
+    {
+      "id": "jan2027-affirmation-24",
+      "date": "2027-01-24",
+      "text": "I welcome support without feeling I have to earn it."
+    },
+    {
+      "id": "jan2027-affirmation-25",
+      "date": "2027-01-25",
+      "text": "I let my pace fit the season I’m in."
+    },
+    {
+      "id": "jan2027-affirmation-26",
+      "date": "2027-01-26",
+      "text": "I return to what matters after a hard day."
+    },
+    {
+      "id": "jan2027-affirmation-27",
+      "date": "2027-01-27",
+      "text": "I thank God for the progress I can see and the patience I’m learning."
+    },
+    {
+      "id": "jan2027-affirmation-28",
+      "date": "2027-01-28",
+      "text": "I let myself celebrate a small win today."
+    },
+    {
+      "id": "jan2027-affirmation-29",
+      "date": "2027-01-29",
+      "text": "I carry forward the habits that bring me peace."
+    },
+    {
+      "id": "jan2027-affirmation-30",
+      "date": "2027-01-30",
+      "text": "I meet what comes next with curiosity and faith."
+    },
+    {
+      "id": "jan2027-affirmation-31",
+      "date": "2027-01-31",
+      "text": "I end this month grateful for what grew and hopeful for what’s ahead."
+    }
+  ]
+}
