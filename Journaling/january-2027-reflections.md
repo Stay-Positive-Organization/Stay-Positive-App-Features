@@ -11,9 +11,13 @@
 - The prompt list displays the prompt’s assigned January date, prompt, and Not started / Draft / Completed state with text and icon. A Today label is a pointer, not a lock. All 31 can be opened in any order; no streaks, submission deadline, required minimum length, or missed-day penalties. This is separate from the Bingo, Affirmations, and Bible Study campaigns.
 - Reuse the existing private Journal editor with a prompt heading, optional mood/dictation under existing rules, draft autosave, and **Only you can see your entries**. The first save button is **Save Entry**; disable completion for empty/whitespace text. Existing saved entries use **Save changes**. Failed save preserves text and offers retry; it does not mark complete.
 
+## January theme: Fresh Page
+
+- Use cool sage, pale blue-green paper, and evergreen ink for the seasonal card, prompt list, writing field and save confirmation. Reuse the Stay Positive Journal notebook icon as the small decoration. No Christmas sprig, stars or peach-and-gold holiday trim. Keep the rest of the Journal tab and bottom navigation unchanged.
+
 ## Saved animation and month completion
 
-- After the first confirmed durable save for a prompt, show **Reflection saved.** and “You made a little space for yourself today.” An existing Journal check settles while a short gold ink line draws in under it (~650 ms, one time), then holds. Play only for a newly completed prompt, not draft autosave, re-edit, reopen, sync, duplicate taps, retries after an already committed write, or resaving a deleted-and-recreated prompt that was already celebrated. Keep the confirmation visible and navigable immediately, not gated on the animation.
+- After the first confirmed durable save for a prompt, show **Reflection saved.** and “You made a little space for yourself today.” An existing Journal check settles while a short sage ink line draws in under it (~650 ms, one time), then holds. Play only for a newly completed prompt, not draft autosave, re-edit, reopen, sync, duplicate taps, retries after an already committed write, or resaving a deleted-and-recreated prompt that was already celebrated. Keep the confirmation visible and navigable immediately, not gated on the animation.
 - **Back to January Reflections** shows the updated prompt list. **Done** returns to the Journal tab with the entry in history. Reduce Motion shows the final check and line immediately. No sound by default; the win still makes sense without motion. Announce the existing saved confirmation once to TalkBack/VoiceOver.
 - After completing the 31st distinct day, use the same short movement and a separate headline: **A month of reflections, written down.** Companion line: “Come back to these pages whenever you want to remember how you began.” **Read my reflections** opens the January entries in prompt order. Never present month completion as a requirement.
 
