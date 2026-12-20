@@ -22,6 +22,7 @@ The main reference for the Stay Positive Home screen: what it contains, in what 
 |---|---|
 | [shop-stay-positive.md](shop-stay-positive.md) | Shop Stay Positive: Explore more row that opens the store website |
 | [kindness-bingo.md](kindness-bingo.md) | Kindness Bingo: 25 activities, saved progress, winning lines, celebration, and sharing |
+| [January 2027 · New Beginnings Bingo](january-2027-bingo.md) | Monthly board, 24 activities, full-screen ocean sunrise, and optional shoreline sound |
 | [design-tokens.md](design-tokens.md) | Colors, type, spacing, icons, dark mode, contrast |
 | [mood-check-in.md](mood-check-in.md) | "How is your heart today?" check-in |
 | [daily-content-module.md](daily-content-module.md) | Today's Verse and For your heart today (five pick types, Phase 1 rules) |

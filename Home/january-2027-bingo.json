@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "boardKey": "new-beginnings-2027-01",
+  "contentVersion": 1,
+  "title": "New Beginnings Bingo",
+  "themeKey": "ocean-sunrise",
+  "activeWindow": {
+    "startInclusive": "2027-01-01",
+    "endExclusive": "2027-02-01",
+    "basis": "device-local-date"
+  },
+  "rows": 5,
+  "columns": 5,
+  "playableCount": 24,
+  "freeSquareId": "jan2027-13",
+  "celebrationSound": "assets/january-shoreline-wave.m4a",
+  "squares": [
+    {
+      "id": "jan2027-01",
+      "row": 1,
+      "column": 1,
+      "kind": "activity",
+      "label": "Choose a word",
+      "description": "Pick one word to guide this season. Peace, courage, or trust are good places to start.",
+      "prompt": "What do you want to make more room for this month?"
+    },
+    {
+      "id": "jan2027-02",
+      "row": 1,
+      "column": 2,
+      "kind": "activity",
+      "label": "Pray for wisdom",
+      "description": "Bring one decision to God. Ask for wisdom about the next step rather than the whole plan.",
+      "prompt": "What decision could you pray about today?"
+    },
+    {
+      "id": "jan2027-03",
+      "row": 1,
+      "column": 3,
+      "kind": "activity",
+      "label": "Clear one spot",
+      "description": "Clear a small surface or one corner of a room. Stop after that one spot.",
+      "prompt": "What space would feel a little lighter if you cleared it?"
+    },
+    {
+      "id": "jan2027-04",
+      "row": 1,
+      "column": 4,
+      "kind": "activity",
+      "label": "Keep a promise",
+      "description": "Follow through on one small promise you made to yourself or someone else.",
+      "prompt": "What can you realistically finish today?"
+    },
+    {
+      "id": "jan2027-05",
+      "row": 1,
+      "column": 5,
+      "kind": "activity",
+      "label": "Take a slow walk",
+      "description": "Take a short, unhurried walk or spend a few minutes noticing what’s around you while seated.",
+      "prompt": "What do you notice when you slow down?"
+    },
+    {
+      "id": "jan2027-06",
+      "row": 2,
+      "column": 1,
+      "kind": "activity",
+      "label": "Try a new habit",
+      "description": "Try the smallest version of a habit you want to build. Once is enough for this square.",
+      "prompt": "What could you try for two minutes?"
+    },
+    {
+      "id": "jan2027-07",
+      "row": 2,
+      "column": 2,
+      "kind": "activity",
+      "label": "Name a strength",
+      "description": "Write down one strength you used recently and one way to use it again.",
+      "prompt": "What did you do well that you almost overlooked?"
+    },
+    {
+      "id": "jan2027-08",
+      "row": 2,
+      "column": 3,
+      "kind": "activity",
+      "label": "Make space for rest",
+      "description": "Take a short break without trying to get anything done. Sitting quietly counts.",
+      "prompt": "What kind of rest would feel good right now?"
+    },
+    {
+      "id": "jan2027-09",
+      "row": 2,
+      "column": 4,
+      "kind": "activity",
+      "label": "Offer a fresh start",
+      "description": "If it feels safe and welcome, begin a familiar conversation with a clean slate. You can keep the fresh start private instead.",
+      "prompt": "What would you like to approach differently?"
+    },
+    {
+      "id": "jan2027-10",
+      "row": 2,
+      "column": 5,
+      "kind": "activity",
+      "label": "Read Isaiah 43",
+      "description": "Read Isaiah 43:18–19 in your preferred Bible translation.",
+      "prompt": "What new thing are you making room for?",
+      "scriptureReference": "Isaiah 43:18–19"
+    },
+    {
+      "id": "jan2027-11",
+      "row": 3,
+      "column": 1,
+      "kind": "activity",
+      "label": "Write a first-step note",
+      "description": "Choose something you want to start and write down just the first action.",
+      "prompt": "What would make that first step easy to take?"
+    },
+    {
+      "id": "jan2027-12",
+      "row": 3,
+      "column": 2,
+      "kind": "activity",
+      "label": "Read Psalm 46",
+      "description": "Read Psalm 46:10. Sit with the verse for a moment before the next thing on your list.",
+      "prompt": "What can you set down for a few minutes?",
+      "scriptureReference": "Psalm 46:10"
+    },
+    {
+      "id": "jan2027-13",
+      "row": 3,
+      "column": 3,
+      "kind": "free",
+      "label": "Grace to begin again",
+      "description": "This is your free square. You can begin again without having it all figured out.",
+      "prompt": "What would it look like to give yourself a little grace today?"
+    },
+    {
+      "id": "jan2027-14",
+      "row": 3,
+      "column": 4,
+      "kind": "activity",
+      "label": "Beat one distraction",
+      "description": "Put one distraction out of reach while you do a small task you’ve been meaning to finish.",
+      "prompt": "What single change would help you focus right now?"
+    },
+    {
+      "id": "jan2027-15",
+      "row": 3,
+      "column": 5,
+      "kind": "activity",
+      "label": "Ask for help",
+      "description": "Ask someone you trust for one specific kind of help. Writing down who you could ask also counts.",
+      "prompt": "What could be easier with a little support?"
+    },
+    {
+      "id": "jan2027-16",
+      "row": 4,
+      "column": 1,
+      "kind": "activity",
+      "label": "Start a small creative task",
+      "description": "Spend a few minutes making something with what you already have. A sketch, a few lines, or a photo counts.",
+      "prompt": "What would you make if it didn’t need to be good?"
+    },
+    {
+      "id": "jan2027-17",
+      "row": 4,
+      "column": 2,
+      "kind": "activity",
+      "label": "Bless a new beginning",
+      "description": "Pray a short blessing over a new beginning in your life or someone else’s.",
+      "prompt": "Whose next step would you like to pray for?"
+    },
+    {
+      "id": "jan2027-18",
+      "row": 4,
+      "column": 3,
+      "kind": "activity",
+      "label": "Finish one small task",
+      "description": "Choose one unfinished task you can complete in a few minutes and do only that one.",
+      "prompt": "What have you been putting off that could be done quickly?"
+    },
+    {
+      "id": "jan2027-19",
+      "row": 4,
+      "column": 4,
+      "kind": "activity",
+      "label": "Write a release list",
+      "description": "Privately list one to three things you’re ready to stop carrying into this season.",
+      "prompt": "What are you ready to let go of?"
+    },
+    {
+      "id": "jan2027-20",
+      "row": 4,
+      "column": 5,
+      "kind": "activity",
+      "label": "Set a kind boundary",
+      "description": "Choose one limit that protects your time or energy. You can write what you’d say without sending it.",
+      "prompt": "How can you say no with care and clarity?"
+    },
+    {
+      "id": "jan2027-21",
+      "row": 5,
+      "column": 1,
+      "kind": "activity",
+      "label": "Make a January playlist",
+      "description": "Gather a few songs that fit the way you want to feel this month. A written list works too.",
+      "prompt": "What song sounds like a fresh start to you?"
+    },
+    {
+      "id": "jan2027-22",
+      "row": 5,
+      "column": 2,
+      "kind": "activity",
+      "label": "Revisit a postponed goal",
+      "description": "Return to one goal you set aside and decide whether it still matters. If it does, pick one next step.",
+      "prompt": "Does this goal still fit the season you’re in?"
+    },
+    {
+      "id": "jan2027-23",
+      "row": 5,
+      "column": 3,
+      "kind": "activity",
+      "label": "Pray over your calendar",
+      "description": "Look at the week ahead and pray over one thing you’ve planned.",
+      "prompt": "Where would you like to invite God into your schedule?"
+    },
+    {
+      "id": "jan2027-24",
+      "row": 5,
+      "column": 4,
+      "kind": "activity",
+      "label": "Plan one screen-free hour",
+      "description": "Pick one hour to set aside optional screens. Keep anything you need for safety, access, or care.",
+      "prompt": "What would you like to do with that hour instead?"
+    },
+    {
+      "id": "jan2027-25",
+      "row": 5,
+      "column": 5,
+      "kind": "activity",
+      "label": "Celebrate a small win",
+      "description": "Notice one small thing you followed through on and take a moment to appreciate it.",
+      "prompt": "What deserves a little celebration today?"
+    }
+  ]
+}
