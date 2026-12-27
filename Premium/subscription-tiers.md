@@ -1,7 +1,7 @@
 # Stay Positive — Free, Ad-free and Premium tiers
 
 **Status:** Product decisions approved by Evelise Guenda on December 27, 2026; UX and implementation planning only.  
-**Platforms:** Android and iOS. This is the shared source of truth for the proposed entitlement changes. Existing feature specifications remain authoritative for interaction details not changed here.
+**Platforms:** Android and iOS. The UX is designed once for both platforms under the shared [Android UX parent #761](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/761); [iOS #276](https://github.com/Stay-Positive-Organization/StayPositive-IOS/issues/276) reuses the approved design and handles only platform-specific adaptation. This is the shared source of truth for the proposed entitlement changes. Existing feature specifications remain authoritative for interaction details not changed here.
 
 ## 1. Product principles
 
@@ -56,7 +56,7 @@ Keep Talk with Alex, Discuss with Alex, AI Guided Prayer, AI note organization, 
 
 No promise of unlimited AI use is made. Usage limits, operating costs, provider privacy terms, and safeguards for AI-only features are to be reviewed separately before implementation. Preserve the existing safety/privacy boundaries and crisis guidance for Alex. Mood charts and the standard daily recommendation selection should use recorded signals and deterministic logic, not generative AI.
 
-## 5. UX planning checklist
+## 5. Shared UX planning checklist (design once)
 
 - [ ] Design three plan cards, clear feature comparison and monthly/yearly selector. Distinguish Ad-free-only from Premium; do not imply Ad-free includes expanded limits.
 - [ ] Review each feature's entry point, badge, empty state and limit-reached screen. Show the relevant remaining amount, reset timing where applicable, and a helpful upgrade option. Keep the manual/Free route visibly available.
