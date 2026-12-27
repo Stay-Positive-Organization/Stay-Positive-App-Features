@@ -1,7 +1,7 @@
 # Goals & Actions — goal-centered to-do list
 
 **Status:** Initial product / UX brainstorm approved by Evelise Guenda on December 27, 2026. No implementation or live entitlement changes yet.  
-**Platforms:** Android and iOS.  
+**Platforms:** Android and iOS. Design the UX once as a shared mobile design; the Android parent coordinates this design and the iOS follow-up reuses it. Platform-specific adaptation is only for genuine technical or accessibility differences.  
 **Plan model:** [Free, Ad-free and Premium tiers](../Premium/subscription-tiers.md).
 
 ## 1. Purpose
@@ -96,7 +96,9 @@ Ad-free is the same as Free except no ads; see the shared tier specification. Al
 
 Completed or archived goals/tasks are not active allowance slots; their history is retained. Prevent counter duplication via repeat schedules, goal reassignment, multiple devices, archive/restore or simultaneous writes; define precise counting, downgrade/over-limit handling, and restore behavior before implementation. Do not delete user content or block viewing existing data because a subscription expires. Show count remaining, a respectful explanation and an upgrade path when a user reaches a limit. AI suggestions must not be needed for setting up goals/tasks; user reviews and approves any proposed actions, dates or schedules before saving.
 
-## 7. UX parent checklist (design before implementation)
+## 7. Shared UX parent checklist (design once before implementation)
+
+The checklist belongs to the [shared UX parent (Android #762)](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/762). [iOS #277](https://github.com/Stay-Positive-Organization/StayPositive-IOS/issues/277) tracks platform follow-up using the same approved UX; it must not duplicate the design effort.
 
 - [ ] Design empty, populated, partial and completed Today's Actions Home card and Explore More row.
 - [ ] Design Today, Week, Goals, Progress navigation with responsive mobile layouts.
