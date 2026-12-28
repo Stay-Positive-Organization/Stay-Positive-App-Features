@@ -1,7 +1,7 @@
 # Stay Positive — Free, Ad-free and Premium tiers
 
 **Status:** Product decisions approved by Evelise Guenda on December 27, 2026; UX and implementation planning only.  
-**Platforms:** Android and iOS. The UX is designed once for both platforms under the shared [Android UX parent #761](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/761); [iOS #276](https://github.com/Stay-Positive-Organization/StayPositive-IOS/issues/276) reuses the approved design and handles only platform-specific adaptation. This is the shared source of truth for the proposed entitlement changes. Existing feature specifications remain authoritative for interaction details not changed here.
+**Platforms:** Android and iOS. The UX is designed once for both platforms under the shared [Android UX parent #761](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/761); The duplicate [iOS #276](https://github.com/Stay-Positive-Organization/StayPositive-IOS/issues/276) is closed; create iOS development tickets after shared UX approval, using the same design and only platform-specific adaptation. This is the shared source of truth for the proposed entitlement changes. Existing feature specifications remain authoritative for interaction details not changed here.
 
 ## 1. Product principles
 
