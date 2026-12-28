@@ -4,7 +4,7 @@
 
 A reusable Bible study for Android and iOS, starting January 1. It follows **Matthew → Mark → Luke → John**, one section per calendar date. A new month continues the sequence instead of restarting a chapter or jumping to a new book. This is a full year of readings, not a cover-to-cover Bible plan.
 
-The [2027 catalog](./2027-monthly-bible-study.json) is the shared source of truth. Each entry has a stable ID, local calendar date, book, chapter, inclusive verse range, and optional-reading reflection prompt. A short editorial title is supplied for January and February 1; otherwise use the Scripture reference as the section label. Later months reuse observation prompts on purpose so they guide reading rather than supply interpretations. The plan stores references and original prompts, not NIV text, edition headings, or illustrations.
+The [2027 catalog](./2027-monthly-bible-study.json) is the shared source of truth. Each entry has a stable ID, local calendar date, book, chapter, inclusive verse range, and optional-reading reflection prompt. Every reading has a short editorial title. It describes the passage in our own words: it is not Scripture text or a translation's section heading. If a title is ever missing, use the Scripture reference as the section label. Later months reuse observation prompts on purpose so they guide reading rather than supply interpretations. The plan stores references and original prompts, not NIV text, edition headings, or illustrations.
 
 | Month | Theme | Days | First reading | Last reading |
 |---|---|---:|---|---|
