@@ -137,19 +137,68 @@ Figma is the source of truth for visuals.
 - Touch areas of at least 48dp on Android and 44pt on iPhone. Text grows to 200%. State is always shown by an icon or words as well as color.
 - TalkBack and VoiceOver read the action, its goal and whether it is done, skipped or not done.
 
-## 5. Shared data (proposed)
+## 5. Shared data
 
-Both apps read and write the same data, so the backend issue settles this first. Starting point:
+Both apps read and write the same documents under `users/{uid}` in Firestore. This is the shape the iPhone app saves and the server checks ([rules](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/blob/main/firestore.rules)); Android uses the same one. Days are `yyyy-MM-dd` text without a time, moments are milliseconds. Leave out a field that has no value.
 
-| Path under `users/{uid}` | Holds |
+**`goals/{goalId}`**
+
+| Field | Value |
 |---|---|
-| `goals/{goalId}` | Title, category, purpose, target date, order, state (active, achieved, archived), linked board, affirmation and verse, milestones |
-| `goalActions/{actionId}` | Name, goal or none, start date, schedule, part of day, reminder, priority, duration, notes, linked activity, steps, state |
-| `actionDays/{actionId}_{yyyy-MM-dd}` | One occurrence: done, skipped or moved, when, and whether it was automatic or by hand |
+| `title`, `category`, `purpose`, `affirmation` | Text. The title is required |
+| `state` | `active`, `achieved` or `archived` |
+| `stateChangedOn`, `targetDate` | Day |
+| `milestones` | List of `id`, `title`, `kind` (`number` or `step`), `current`, `target`, `unit`, `updatedAt`, `reachedOn` (day) |
+| `verse` | `reference`, `text`, `version` |
+| `usesVisionBoard` | Shows the one board from Reset, not a copy |
+| `order`, `achievedCount` | Whole number |
+| `createdAt`, `updatedAt` | Moment |
+
+**`goalActions/{actionId}`**
+
+| Field | Value |
+|---|---|
+| `name`, `notes` | Text. The name is required |
+| `goalId` | Leave out for Random things |
+| `partOfDay` | `morning`, `afternoon`, `evening` or `any` |
+| `priority` | `none`, `high`, `medium` or `low` |
+| `minutes` | Whole number |
+| `activity` | `guided_prayer`, `bible_study`, `meditation`, `journal`, `mood_checkin` or `reset_routine` |
+| `steps` | List of `id`, `title` |
+| `startDate` | Day |
+| `schedule` | `kind` (`once`, `daily`, `weekdays`, `weekends`, `weekly`, `custom_weeks`, `custom_months`), `interval`, `weekdays` (1 is Sunday), `monthDay`, `ends` (day) |
+| `hasReminder` | Yes or no. Never with `any` |
+| `state`, `stoppedOn` | `active` or `archived`, and the first day it was no longer due |
+| `pauses` | List of `from`, `to`: the days it was archived |
+| `earlier` | Oldest first: the details, `schedule` and `startDate` that applied through `until`, so the past never changes |
+| `createdAt`, `updatedAt` | Moment |
+
+**`actionDays/{actionId}_{yyyy-MM-dd}`**, one occurrence
+
+| Field | Value |
+|---|---|
+| `actionId`, `date` | The same as in the ID |
+| `status` | `open`, `done`, `skipped` or `moved` |
+| `by` | `hand` or `auto` |
+| `checkedOn` | The day it was checked off, which the streak counts |
+| `movedTo`, `movedFrom` | Day |
+| `left` | "Leave it" was chosen for yesterday's question |
+| `wasUnchecked` | Unchecked by hand: not checked off automatically again that day |
+| `doneSteps` | IDs of finished smaller steps |
+| `changes` | "Just this one": the action's details for this day |
+| `updatedAt` | Moment |
 
 - The fixed occurrence ID is what stops two phones, or a repeated finish signal, from counting the same action twice.
 - Only store occurrences someone touched. Work out upcoming and "Not done" ones from the schedule.
-- Both apps should pass the same shared list of schedule test cases, so they always agree on which days are due.
+- Both apps and the server run the same [schedule test cases](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/blob/main/functions/goals/goal-schedules.json), so they always agree on which days are due.
+
+**What the server does**
+
+- Only the owner can read or write these. The latest change wins: one made more than five minutes earlier than the saved one is refused.
+- Without Premium it refuses a new or changed Premium schedule, a second milestone, and new smaller steps. What was there when Premium ended stays valid.
+- It has the final count of active goals and actions. Over the limit, it archives the new one, with everything in it, and never deletes. A finished one-time action gives its place back.
+- When a goal is closed or deleted, actions still active in it are archived.
+- Reminder times and "hide names" are in the Realtime Database, at `notificationSettings/actionReminders`: `morning`, `afternoon`, `evening` (`HH:mm`) and `hideNames`. The notification type is `action_reminder`.
 
 ## 6. What else changes
 
