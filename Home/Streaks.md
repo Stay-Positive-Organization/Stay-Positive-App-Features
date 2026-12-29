@@ -17,6 +17,7 @@ A streak is the number of consecutive days, ending today or yesterday, with **at
 | Quote | "See more" tapped, saved or shared (seeing the card on Home doesn't count) |
 | Talk with Alex (Premium) | A message is sent |
 | Reset Routine (Premium) | Opened |
+| Goals & Actions (approved, not built yet) | Any action is checked off, Random things included. Counts for the day it is checked off; skipping doesn't count, and Undo takes it back. See [Goals & Actions](../Goals/goals-and-actions-ux.md#streaks) |
 
 One activity is enough; several on the same day still count as one day. If there's no activity yet today, the streak shows yesterday's count until midnight.
 
@@ -51,7 +52,7 @@ Not in MVP: longest streak, totals, milestones, reminder link.
 { "userId": "USER_ID", "date": "2026-04-16", "activity": "JOURNAL_ENTRY", "at": "2026-04-16T09:52:00Z" }
 ```
 
-`activity`: `MOOD_CHECKIN`, `DAILY_VERSE`, `HEART_PICK`, `MEDITATION`, `PRAYER`, `AFFIRMATION`, `JOURNAL_ENTRY`, `STORY`, `QUOTE`, `ALEX_MESSAGE`, `RESET_ROUTINE`. Store only type and time, never content. Compute the streak server-side so it matches across devices.
+`activity`: `MOOD_CHECKIN`, `DAILY_VERSE`, `HEART_PICK`, `MEDITATION`, `PRAYER`, `AFFIRMATION`, `JOURNAL_ENTRY`, `STORY`, `QUOTE`, `ALEX_MESSAGE`, `RESET_ROUTINE`, and `GOAL_ACTION` once Goals & Actions is built. Store only type and time, never content. Compute the streak server-side so it matches across devices.
 
 ## Analytics
 
