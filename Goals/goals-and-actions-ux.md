@@ -172,6 +172,25 @@ Both apps read and write the same data, so the backend issue settles this first.
 
 Release on both platforms together when possible, since the data is shared.
 
+## 9. Implementation issues
+
+**Server, for both apps:** [#772](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/772) shared data, limits and privacy · [#773](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/773) reminders
+
+| Work | Android | iPhone |
+|---|---|---|
+| Data, sync and schedules | [#774](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/774) | [#290](https://github.com/Stay-Positive-Organization/StayPositive-IOS/issues/290) |
+| Goals | [#775](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/775) | [#291](https://github.com/Stay-Positive-Organization/StayPositive-IOS/issues/291) |
+| Add, repeat and edit actions | [#776](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/776) | [#292](https://github.com/Stay-Positive-Organization/StayPositive-IOS/issues/292) |
+| Today and Week | [#777](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/777) | [#293](https://github.com/Stay-Positive-Organization/StayPositive-IOS/issues/293) |
+| Home card and Explore more | [#778](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/778) | [#294](https://github.com/Stay-Positive-Organization/StayPositive-IOS/issues/294) |
+| First-time steps | [#779](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/779) | [#295](https://github.com/Stay-Positive-Organization/StayPositive-IOS/issues/295) |
+| Progress and streaks | [#780](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/780) | [#296](https://github.com/Stay-Positive-Organization/StayPositive-IOS/issues/296) |
+| Automatic check-off | [#781](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/781) | [#297](https://github.com/Stay-Positive-Organization/StayPositive-IOS/issues/297) |
+| Reminders | [#782](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/782) | [#298](https://github.com/Stay-Positive-Organization/StayPositive-IOS/issues/298) |
+| Limits and Premium | [#783](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/783) | [#299](https://github.com/Stay-Positive-Organization/StayPositive-IOS/issues/299) |
+| QA before release | [#784](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/784) | [#300](https://github.com/Stay-Positive-Organization/StayPositive-IOS/issues/300) |
+| AI ideas (later) | [#785](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/785) | [#301](https://github.com/Stay-Positive-Organization/StayPositive-IOS/issues/301) |
+
 [home]: https://www.figma.com/design/IICrUhTo29kVu3ANnwPG9H/Stay-Positive-App?node-id=3733-4425
 [homestates]: https://www.figma.com/design/IICrUhTo29kVu3ANnwPG9H/Stay-Positive-App?node-id=3733-4627
 [today]: https://www.figma.com/design/IICrUhTo29kVu3ANnwPG9H/Stay-Positive-App?node-id=3733-4810

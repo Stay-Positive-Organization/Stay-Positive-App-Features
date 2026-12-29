@@ -110,6 +110,6 @@ The checklist belongs to the [shared UX parent (Android #762)](https://github.co
 - [x] Design optional AI task suggestions consent, preview/edit/accept/reject, failure and manual alternative. Do not promise AI usage quotas or costs before review.
 - [x] Validate supported app activity completion mappings and deep links; define account use, offline edits, schedule/time zone, sync, deduplication and privacy. Use owner-only private storage and minimal completion event signals.
 - [x] Review accessibility (screen reader checklist, dynamic text, contrast, keyboard/focus, non-color-only states) and Android/iOS parity.
-- [x] Get Evelise's UX approval. Next: create FE, backend, entitlement, scheduling/reminder, integration and QA implementation issues. No app code changes in this parent task.
+- [x] Get Evelise's UX approval. The [implementation and QA issues](goals-and-actions-ux.md#9-implementation-issues) are created. No app code changes in this parent task.
 
 **Design decisions:** settled in the [approved UX](goals-and-actions-ux.md). The one question still open is what counts as finishing Affirmations.
