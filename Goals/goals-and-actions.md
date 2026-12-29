@@ -1,6 +1,6 @@
 # Goals & Actions — goal-centered to-do list
 
-**Status:** Initial product / UX brainstorm approved by Evelise Guenda on December 27, 2026. No implementation or live entitlement changes yet.  
+**Status:** Product decisions approved December 27, 2026. **UX approved December 28, 2026:** see [approved UX and developer handoff](goals-and-actions-ux.md), which wins where the two differ on behavior. Not built yet.  
 **Platforms:** Android and iOS. Design the UX once as a shared mobile design; the Android parent coordinates this design and iOS implementation tickets will reuse it after UX approval. Platform-specific adaptation is only for genuine technical or accessibility differences.  
 **Plan model:** [Free, Ad-free and Premium tiers](../Premium/subscription-tiers.md).
 
@@ -100,16 +100,16 @@ Completed or archived goals/tasks are not active allowance slots; their history 
 
 The checklist belongs to the [shared UX parent (Android #762)](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/762). The duplicate [iOS #277](https://github.com/Stay-Positive-Organization/StayPositive-IOS/issues/277) is closed; create iOS development tickets only after approval of the shared UX.
 
-- [ ] Design empty, populated, partial and completed Today's Actions Home card and Explore More row.
-- [ ] Design Today, Week, Goals, Progress navigation with responsive mobile layouts.
-- [ ] Design create/edit/complete/archive goal and goal detail with optional purpose, affirmation, Bible verse, vision board and milestone.
-- [ ] Design standalone or goal-linked manual task editor, basic presets, Premium custom schedules/subtasks, reminder/priority/notes/duration, linked activity selector.
-- [ ] Design task completion, undo, completed history, missed/reschedule/skip and repeating task behavior (no automatic pileup).
-- [ ] Design Free/Ad-free usage/limit visuals and Premium upgrade states; preserve previous content on downgrade.
-- [ ] Design progress dashboards that separate effort and outcome; clear empty/partial/future/over-limit states.
-- [ ] Design optional AI task suggestions consent, preview/edit/accept/reject, failure and manual alternative. Do not promise AI usage quotas or costs before review.
-- [ ] Validate supported app activity completion mappings and deep links; define account use, offline edits, schedule/time zone, sync, deduplication and privacy. Use owner-only private storage and minimal completion event signals.
-- [ ] Review accessibility (screen reader checklist, dynamic text, contrast, keyboard/focus, non-color-only states) and Android/iOS parity.
-- [ ] Get Evelise's UX approval and then create FE, backend, entitlement, scheduling/reminder, integration and QA implementation issues. No app code changes in this parent task.
+- [x] Design empty, populated, partial and completed Today's Actions Home card and Explore More row.
+- [x] Design Today, Week, Goals, Progress navigation with responsive mobile layouts.
+- [x] Design create/edit/complete/archive goal and goal detail with optional purpose, affirmation, Bible verse, vision board and milestone.
+- [x] Design standalone or goal-linked manual task editor, basic presets, Premium custom schedules/subtasks, reminder/priority/notes/duration, linked activity selector.
+- [x] Design task completion, undo, completed history, missed/reschedule/skip and repeating task behavior (no automatic pileup).
+- [x] Design Free/Ad-free usage/limit visuals and Premium upgrade states; preserve previous content on downgrade.
+- [x] Design progress dashboards that separate effort and outcome; clear empty/partial/future/over-limit states.
+- [x] Design optional AI task suggestions consent, preview/edit/accept/reject, failure and manual alternative. Do not promise AI usage quotas or costs before review.
+- [x] Validate supported app activity completion mappings and deep links; define account use, offline edits, schedule/time zone, sync, deduplication and privacy. Use owner-only private storage and minimal completion event signals.
+- [x] Review accessibility (screen reader checklist, dynamic text, contrast, keyboard/focus, non-color-only states) and Android/iOS parity.
+- [x] Get Evelise's UX approval. The [implementation and QA issues](goals-and-actions-ux.md#9-implementation-issues) are created. No app code changes in this parent task.
 
-**Open design decisions:** exact recurrence/time-zone edge cases; date/overdue and rescheduling behavior; priority ordering and default sort; milestone types/units; app completion mapping; limit enforcement/over-limit access; reminder permission and notifications; whether any advanced non-AI progress features need further plan distinctions. Build manual paths first; do not force AI or impose unapproved limits.
+**Design decisions:** settled in the [approved UX](goals-and-actions-ux.md). The one question still open is what counts as finishing Affirmations.

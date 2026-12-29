@@ -44,7 +44,8 @@ The Updates tab keeps the last **30 days**. Older items are deleted automaticall
 
 ## Delivery rules
 
-- Maximum two per user per day.
+- Maximum two per user per day. When Goals & Actions ships, its action reminders are separate: up to three more a day (morning, afternoon, evening), only for actions people set a reminder on. Quiet hours still apply. See [Goals & Actions](../Goals/goals-and-actions-ux.md#reminders).
+- The "never more than two notifications a day" footer above must change in the same release. Proposed: "We'll never send more than two notifications a day, plus the action reminders you turn on, and never during a meditation or prayer."
 - Nothing during quiet hours; deferred pushes are dropped.
 - Nothing while meditation, prayer or journaling is open.
 - Daily reminder skipped once the user has opened today's card. Streak reminder skipped once the user has any activity that day.

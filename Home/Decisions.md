@@ -22,6 +22,7 @@ Every product decision behind the Home docs, plus what's still open.
 - Five pick types: meditation, affirmation, prayer, Talk with Alex, journaling. Virtual Library (reading) is not part of the picks.
 - The affirmation pick has no button; the heart saves it.
 - The Alex pick shows a message bubble from Alex, only inside the card.
+- When Goals & Actions ships, **Today's Actions** goes right below the daily card. See [Goals & Actions](../Goals/goals-and-actions-ux.md).
 - Home order: header, check-in, daily card, Stories, Words to carry, Explore more, ad banner (Free), bottom navigation. No Journal section on Home.
 
 ### Plans
@@ -52,6 +53,7 @@ Every product decision behind the Home docs, plus what's still open.
 - Grace day: Phase 2.
 
 ### Notifications
+- Action reminders from Goals & Actions (not built yet) are separate: up to three a day, quiet hours still apply.
 - Maximum two a day, quiet hours 10 PM–7 AM, nothing during meditation, prayer or journaling.
 - Alex never sends notifications.
 - Defaults: daily reminder 8 AM on; evening prayer off; streak reminder off until the first 3-day streak; new stories on.
