@@ -1,6 +1,6 @@
 # Goals & Actions: approved UX and developer handoff
 
-**Status:** UX approved by Evelise Guenda on December 28, 2026. Not built yet.  
+**Status:** UX approved by Evelise Guenda on December 28, 2026. Built on iPhone, sub-goals included since December 30, 2026. Not built on Android yet.  
 **Platforms:** Android and iOS, one shared design. Adapt only for real platform or accessibility differences.  
 **Design:** [Figma › Goals & Actions · V3](https://www.figma.com/design/IICrUhTo29kVu3ANnwPG9H/Stay-Positive-App?node-id=3732-3165)  
 **Product decisions:** [goals-and-actions.md](goals-and-actions.md) and [subscription tiers](../Premium/subscription-tiers.md). Where this document and the product brainstorm differ on behavior, this document wins.
@@ -16,6 +16,7 @@ Figma is the source of truth for visuals.
 | Home | [Home with Today's Actions][home] · [every state of the card][homestates] |
 | Main tabs | [Today][today] · [Today, nothing yet][todayempty] · [Week][week] · [Week, a past day][weekpast] · [Goals][goals] · [Progress][progress] |
 | Goals | [Goal detail][goaldetail] · [Create or edit][goaleditor] · [Update a milestone][milestone] · [Finish or archive][finish] · [Delete][delete] · [Achieved][achieved] · [Achieved and archived][archive] |
+| Sub-goals | [Goal detail with sub-goals][subdetail] · [New][subnew] · [Edit or remove][subedit] · [Today][subtoday] · [Add an action][subadd] · [All options][suboptions] · [Choose a sub-goal][subpick] · [Rules][subrules] |
 | Actions | [Quick add][add] · [All options][options] · [Repeat][repeat] · [Premium schedule][custom] · [Link an app activity][picker] · [Action detail][detail] · [Move][move] · [Edit a repeating action][editrepeat] · [Reminders][reminders] |
 | Plans and AI | [Goal limit][limitgoals] · [Action limit][limitactions] · [After Premium ends][overlimit] · [Month and year][premiumprogress] · [AI consent][aiconsent] · [AI review][aireview] · [AI unavailable][aioff] |
 | First time | [Choose what matters][first1] · [One small action][first2] · [Practice][first3] · [Goal ready][first4] |
@@ -36,6 +37,15 @@ Figma is the source of truth for visuals.
 - A goal card shows today's actions and the milestone. Goals with nothing today stay visible, below the active ones.
 - A goal has no checkbox. Finishing actions fills its progress; only the person can mark it achieved.
 - Order in Today: by goal, in the order people arrange them, with Random things last. Inside each: morning, afternoon, evening, any time. After that: High, Medium, Low, then no priority.
+
+### Sub-goals
+
+- A goal can be split into up to 20 sub-goals, on every plan. A sub-goal is only a name that groups actions: no milestone, date or checkbox.
+- Every action in a sub-goal has its own schedule, time of day and reminder. An action can also sit directly under the goal.
+- Actions in sub-goals count toward the goal's action limit.
+- Moving an action to another goal clears its sub-goal. Removing a sub-goal keeps its actions in the goal.
+- Today groups a goal's actions by sub-goal, with those directly under the goal first. Sub-goals with nothing due are left out.
+- They are not the same as smaller steps (Premium), which follow their action's schedule.
 
 ### Repeating
 
@@ -151,6 +161,7 @@ Both apps read and write the same documents under `users/{uid}` in Firestore. Th
 | `milestones` | List of `id`, `title`, `kind` (`number` or `step`), `current`, `target`, `unit`, `updatedAt`, `reachedOn` (day) |
 | `verse` | `reference`, `text`, `version` |
 | `usesVisionBoard` | Shows the one board from Reset, not a copy |
+| `subgoals` | List of `id`, `title`, up to 20. Leave out when empty |
 | `order`, `achievedCount` | Whole number |
 | `createdAt`, `updatedAt` | Moment |
 
@@ -160,6 +171,7 @@ Both apps read and write the same documents under `users/{uid}` in Firestore. Th
 |---|---|
 | `name`, `notes` | Text. The name is required |
 | `goalId` | Leave out for Random things |
+| `subgoalId` | The `id` of one of the goal's `subgoals`. If missing, or no longer in the goal, the action sits directly under the goal |
 | `partOfDay` | `morning`, `afternoon`, `evening` or `any` |
 | `priority` | `none`, `high`, `medium` or `low` |
 | `minutes` | Whole number |
@@ -230,6 +242,7 @@ Release on both platforms together when possible, since the data is shared.
 | Data, sync and schedules | [#774](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/774) | [#290](https://github.com/Stay-Positive-Organization/StayPositive-IOS/issues/290) |
 | Goals | [#775](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/775) | [#291](https://github.com/Stay-Positive-Organization/StayPositive-IOS/issues/291) |
 | Add, repeat and edit actions | [#776](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/776) | [#292](https://github.com/Stay-Positive-Organization/StayPositive-IOS/issues/292) |
+| Sub-goals | [#791](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/791) | [PR #312](https://github.com/Stay-Positive-Organization/StayPositive-IOS/pull/312) |
 | Today and Week | [#777](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/777) | [#293](https://github.com/Stay-Positive-Organization/StayPositive-IOS/issues/293) |
 | Home card and Explore more | [#778](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/778) | [#294](https://github.com/Stay-Positive-Organization/StayPositive-IOS/issues/294) |
 | First-time steps | [#779](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/issues/779) | [#295](https://github.com/Stay-Positive-Organization/StayPositive-IOS/issues/295) |
@@ -255,6 +268,14 @@ Release on both platforms together when possible, since the data is shared.
 [delete]: https://www.figma.com/design/IICrUhTo29kVu3ANnwPG9H/Stay-Positive-App?node-id=3733-6081
 [achieved]: https://www.figma.com/design/IICrUhTo29kVu3ANnwPG9H/Stay-Positive-App?node-id=3733-6118
 [archive]: https://www.figma.com/design/IICrUhTo29kVu3ANnwPG9H/Stay-Positive-App?node-id=3733-6142
+[subdetail]: https://www.figma.com/design/IICrUhTo29kVu3ANnwPG9H/Stay-Positive-App?node-id=3760-3360
+[subnew]: https://www.figma.com/design/IICrUhTo29kVu3ANnwPG9H/Stay-Positive-App?node-id=3760-3553
+[subedit]: https://www.figma.com/design/IICrUhTo29kVu3ANnwPG9H/Stay-Positive-App?node-id=3760-3590
+[subtoday]: https://www.figma.com/design/IICrUhTo29kVu3ANnwPG9H/Stay-Positive-App?node-id=3761-3165
+[subadd]: https://www.figma.com/design/IICrUhTo29kVu3ANnwPG9H/Stay-Positive-App?node-id=3761-3354
+[suboptions]: https://www.figma.com/design/IICrUhTo29kVu3ANnwPG9H/Stay-Positive-App?node-id=3761-3419
+[subpick]: https://www.figma.com/design/IICrUhTo29kVu3ANnwPG9H/Stay-Positive-App?node-id=3761-3552
+[subrules]: https://www.figma.com/design/IICrUhTo29kVu3ANnwPG9H/Stay-Positive-App?node-id=3761-3632
 [add]: https://www.figma.com/design/IICrUhTo29kVu3ANnwPG9H/Stay-Positive-App?node-id=3733-6185
 [options]: https://www.figma.com/design/IICrUhTo29kVu3ANnwPG9H/Stay-Positive-App?node-id=3733-6244
 [repeat]: https://www.figma.com/design/IICrUhTo29kVu3ANnwPG9H/Stay-Positive-App?node-id=3733-6372
