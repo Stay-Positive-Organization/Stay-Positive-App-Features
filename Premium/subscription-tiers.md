@@ -44,6 +44,11 @@ In every row, Ad-free has the same feature access and limits as Free, except adv
 | **Goals & Actions** | Up to **3 active goals** and **7 actions per goal**. See [Goals & Actions](../Goals/goals-and-actions-ux.md). | Unlimited goals and actions; subtasks. |
 | **Voice dictation / photo transcription** | Manual text entry remains available; these add-ons not included. | Premium voice input and optional photo-to-text transcription where supported. No mandatory transcription. |
 
+### PREMIUM badges
+
+- Once someone has Premium, every **PREMIUM** badge disappears. Badges come back if Premium ends.
+- On Free and Ad-free, a badge marks only what the plan doesn't include, such as Talk with Alex. Reset Routine and Virtual Library have no badge, because everyone can use them within the limits.
+
 ### Reset Routine details
 
 - **Order:** Everyone can rearrange activities. Routine completion is unlimited for everyone; limits apply to content changes/creation, not doing the routine.
