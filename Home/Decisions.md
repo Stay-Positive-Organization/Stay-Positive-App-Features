@@ -26,6 +26,8 @@ Every product decision behind the Home docs, plus what's still open.
 - Home order: header, check-in, daily card, Stories, Words to carry, Explore more, ad banner (Free), bottom navigation. No Journal section on Home.
 
 ### Plans
+> **Planned change (not live yet):** see [Subscription tiers](../Premium/subscription-tiers.md). This list describes the live app.
+
 - Free: Today's Verse, Stories, Words to carry, check-in, streaks, notifications, and the Meditations, Affirmations, Journal and Prayer tabs with no limits.
 - Premium only: For your heart today, Reset Routine, Virtual Library, Talk with Alex, no ads.
 - Tapping a Premium feature as a Free user opens the full upgrade screen.

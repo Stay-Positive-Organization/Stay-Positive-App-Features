@@ -8,7 +8,7 @@ Journal is a bottom-navigation tab. It is **not** a section on Home (Figma has n
 |---|---|
 | Header | "Journal" with a lock line "Only you can see your entries", calendar icon on the right |
 | New entry | Large forest button at the top: "New entry" / "Write whatever is on your heart" |
-| Ways to start | Two cards side by side under New entry: **Explore prompts** (Free and Premium) and **Talk it through** (Premium). Free users see a 🔒 PREMIUM badge on Talk it through; tapping it opens the upgrade screen. |
+| Ways to start | Two cards side by side under New entry: **Explore prompts** and **Talk it through**. Both open on every plan, with no badge. Free and Ad-free can save 3 Talk it through conversations a month; see [Subscription tiers](../Premium/subscription-tiers.md). |
 | Seasonal journey | Full-size card under the two cards: the 30 Days of Gratitude card in November, the December Reflections card in December |
 | List | Entries grouped by month (gold label). Row: day number, weekday, a small gold label, two-line preview, mood if set. The label is the prompt's topic for Explore entries ("TRAVEL AND ADVENTURE"), "TALK IT THROUGH · GUIDED" or "· WITH ALEX" for Talk it through entries, and "ENTRY" otherwise. |
 | Ad banner | Free only, above the bottom navigation, with "Remove ads" above it (same banner as Home) |

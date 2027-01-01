@@ -94,6 +94,8 @@ Full-width banner anchored **above** the bottom navigation (moved from below it 
 
 ## Free vs Premium
 
+> **Planned change (not live yet):** Reset Routine and Virtual Library will open on every plan, with limits, and lose their badge. Talk with Alex stays Premium. An Ad-free plan is also planned. See [Subscription tiers](../Premium/subscription-tiers.md).
+
 | Capability | Free | Premium |
 |---|---|---|
 | Mood check-in, history saved | Yes | Yes |
