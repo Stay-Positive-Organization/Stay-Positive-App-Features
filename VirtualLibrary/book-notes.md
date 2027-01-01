@@ -4,6 +4,8 @@ Formatted book notes and "Organize my notes" for books in **Currently Reading** 
 
 Virtual Library is Premium. Access rules don't change: Free users tap it and get the full upgrade screen, so they never reach notes or the AI action.
 
+> **Planned change (not live yet):** Free and Ad-free will get the Virtual Library with 3 new books a month and 7 notes per book. Organize my notes stays Premium. See [Subscription tiers](../Premium/subscription-tiers.md).
+
 **Source of truth:** the Figma file (frames to be added from the V3 mockup). This doc describes behavior, copy and product decisions; fonts, sizes and spacing live in Figma.
 
 | Part | Status |

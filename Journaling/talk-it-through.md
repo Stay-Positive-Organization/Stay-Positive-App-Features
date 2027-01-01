@@ -3,7 +3,7 @@
 **Status:** Feature specification for implementation; not yet a shipped feature.  
 **Location:** Journaling screen / Journal tab.  
 **Platforms:** Shared product behavior for Android (Kotlin) and iOS.  
-**Plans:** Premium only. Free users who tap it see the full upgrade screen.
+**Plans:** Free and Ad-free: 3 saved Guided conversations a month, typed. Premium: unlimited Guided, With Alex and voice typing. See [Subscription tiers](../Premium/subscription-tiers.md).
 
 ## Purpose
 
@@ -22,7 +22,7 @@ This extends the [Journal specification](../Home/Journal.md) and reuses its stor
 
 ## How it differs from Talk with Alex
 
-Both are Premium and both can involve Alex, so each has a clear job. Talk with Alex is a companion you come back to; Talk it through is a sitting you finish and keep.
+Both can involve Alex, so each has a clear job. Talk with Alex is a companion you come back to; Talk it through is a sitting you finish and keep. Anything with Alex is Premium.
 
 | | Talk with Alex | Talk it through (With Alex) |
 |---|---|---|
@@ -38,16 +38,16 @@ Each points to the other (see [Cross-links](#cross-links)).
 
 ## User story
 
-As a Premium member, when I have something on my mind, I want to talk it through as if someone were listening and asking me good questions, so I can understand what I feel without staring at a blank page.
+As someone with something on my mind, I want to talk it through as if someone were listening and asking me good questions, so I can understand what I feel without staring at a blank page.
 
 > It's been a heavy week. I open Journal, tap **Talk it through**, and choose **Guided**. It asks "What's on your heart today?" I tap the mic and talk for a minute. It asks what happened next, then how that felt. Ten minutes later I tap **I'm done**, save it, and it's in my journal like any entry.
 
 ## First-version scope
 
-- A **Talk it through** entry on the Journaling screen (Premium).
+- A **Talk it through** entry on the Journaling screen, open on every plan.
 - Mode choice at the start of each session: **Guided** or **With Alex**.
 - A conversation page: the person writes or speaks; the listener replies with one short question or reflection.
-- Voice input with on-device speech-to-text, and an optional **Read replies aloud** setting.
+- Voice input with on-device speech-to-text (Premium), and an optional **Read replies aloud** setting.
 - Save the conversation as one private journal entry, or discard it.
 - Start from an [Explore prompts](explore-prompts.md) prompt as the opening question.
 - A visible not-therapy notice and crisis support in both modes.
@@ -58,7 +58,7 @@ Out of the first version: switching mode mid-session, Alex using past entries or
 
 ```text
 Journal tab
-└── Talk it through (Premium; Free → upgrade screen)
+└── Talk it through (every plan; Free and Ad-free: 3 saved a month)
       └── Choose a listener
             ├── Guided ───────────────────────────────┐
             └── With Alex ─► Alex consent (first time) ┤
@@ -71,7 +71,7 @@ Journal tab
                                      Save to journal  /  Discard
 ```
 
-From Explore prompts, Premium members see a **Talk it through** action on the prompt card; it skips straight to choosing a listener, with the prompt as the opening question.
+From Explore prompts, people see a **Talk it through** action on the prompt card; it skips straight to choosing a listener, with the prompt as the opening question.
 
 ## Journaling entry point
 
@@ -79,16 +79,15 @@ From Explore prompts, Premium members see a **Talk it through** action on the pr
 |---|---|
 | Placement | Card on the Journal tab, beside Explore prompts, under New entry |
 | Title | Talk it through |
-| Supporting line (Premium) | Say what's on your heart. A gentle question comes back. |
-| Supporting line (Free) | Premium: say what's on your heart. A gentle question comes back. |
-| Badge (Free only) | 🔒 PREMIUM, gold, top-right of the card. Tapping the card opens the full upgrade screen. Premium members see no badge. |
+| Supporting line | Say what's on your heart. A gentle question comes back. |
+| Badge | None. The card opens on every plan. |
 
 ## Choose a listener
 
 | Option | Copy |
 |---|---|
 | Guided | **Guided** · Thoughtful questions to help you keep going. Everything stays in your journal. |
-| With Alex | **With Alex** · Alex listens and responds to what you share. |
+| With Alex | **With Alex** · Alex listens and responds to what you share. On Free and Ad-free: a lock and "With Premium"; tapping opens the plans screen. |
 
 The last choice is pre-selected next time. Both lead to the same conversation page.
 
@@ -159,6 +158,7 @@ Uses the same AI service as [Talk with Alex](../Home/Pick%20destinations.md#3-ta
 
 ### Voice
 
+- Voice is Premium. On Free and Ad-free the composer says "Voice typing is part of Premium."
 - The mic uses on-device speech-to-text, like the existing journal dictation. Audio is never stored or sent.
 - Speech appears in the composer for review before sending.
 - **Read replies aloud** (off by default, toggle in the conversation menu) speaks listener replies with on-device text-to-speech.
@@ -281,7 +281,9 @@ Never message text or anything derived from it.
 
 ## Acceptance criteria
 
-- [ ] Premium members see Talk it through on the Journaling screen; Free users get the full upgrade screen.
+- [ ] Everyone sees Talk it through on the Journaling screen, with no badge.
+- [ ] Free and Ad-free can save 3 Guided conversations a month. Discarded ones don't count, and one in progress is never cut off.
+- [ ] At the limit, people see when they can start again, can write in their journal, and still see the crisis line link.
 - [ ] Choosing With Alex the first time shows the Alex consent; declining switches to Guided.
 - [ ] Guided replies follow the stage order, never repeat in a session, and send no text off the device.
 - [ ] Ask me something else returns another follow-up from the same stage.
@@ -304,7 +306,7 @@ Never message text or anything derived from it.
 
 Settled:
 
-- Premium only, including voice.
+- Updated January 1, 2027: Guided is open to every plan with a monthly limit. With Alex and voice stay Premium.
 - Two listeners: Guided (curated follow-ups) and With Alex.
 - One shared prompt collection with Explore prompts and Reset.
 - Name: **Talk it through**. "Therapy" stays out of the app and store listing.
