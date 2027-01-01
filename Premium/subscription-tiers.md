@@ -56,6 +56,17 @@ In every row, Ad-free has the same feature access and limits as Free, except adv
 - **Visualization:** Free/Ad-free can make up to **3 vision boards per month** from their own photos, without AI. They can't change the layout of a saved board or create custom visualization audio. Premium has no limit and can use optional AI to arrange photos; AI is never required for a board. This is separate from the Manifestation Journal's page limit.
 - Apply the same entitlement decisions to Reset-related entry points rather than creating loopholes or duplicate allowances. The separate Daily Reset app-lock brainstorming ticket is not part of this implementation yet.
 
+### Mood history details
+
+A new screen, **Your check-ins**. The Android app already saves check-ins, but has no screen that shows them. [Design](https://www.figma.com/design/IICrUhTo29kVu3ANnwPG9H/Stay-Positive-App?node-id=3773-3219).
+
+- **Opens from Home**, with a **See your check-ins** link right under the mood check-in. Everyone sees the link, before and after checking in, with no Premium badge.
+- **Free and Ad-free:** the last 7 days, today included. A note says older check-ins are kept, with **See Premium**.
+- **Premium:** switch between **Week** and **Month**, and go back to earlier ones. Month shows a calendar and how many days each mood was chosen.
+- Counts come only from saved check-ins. No AI.
+- Days without a check-in say **No check-in**. Don't treat them as something missed.
+- **No check-ins yet:** explain what will show here, with **Check in now**.
+
 ## 4. AI and privacy
 
 Keep Talk with Alex, Discuss with Alex, AI Guided Prayer, AI note organization, AI affirmation generation, and photo-to-text transcription as explicitly chosen Premium experiences. Preserve existing separate consent interactions as applicable. A user must not be required to send their journal, notes, prayer text, or other sensitive content to an AI service to use their account or a manual feature. If an AI service is unavailable or declined, continue with manual text, prewritten prompts, prewritten prayers, or curated content wherever a non-AI path exists; communicate service failures without blocking unrelated activities.
@@ -106,11 +117,13 @@ Limits belong to the account, not the phone. Show what's left before someone rea
 
 ## 6. Plan changes, restore and offline
 
+- **Your plan** opens from Profile, in its own row above Account that shows the plan's name. [Design](https://www.figma.com/design/IICrUhTo29kVu3ANnwPG9H/Stay-Positive-App?node-id=3773-3589).
 - **Your plan** shows the current plan, what happens next and when: renewing, free trial, canceled, payment problem, Remove Ads owner or referral Premium.
 - **Restore purchase** ends in one of four ways: restored, nothing found, plan on another account, or couldn't check.
 - **Moving to a lower plan** takes effect when the time already paid for ends.
 - **Over a limit after Premium ends:** people keep, use and edit everything they made. They can't add more until they're under the limit. Nothing is deleted.
-- **Mood history:** Free shows the last 7 days. Older check-ins are kept and hidden.
+- **Mood history:** Free shows the last 7 days. Older check-ins are kept and hidden, and come back with Premium.
+- **Manifestation Journal:** with more than 10 pages on Free, show the number of pages and that Free includes 10. Every page still opens and can be edited. **New page** is off until they have fewer than 10.
 - **Their own prayer** stays in their list on Free, even if they switch to another one.
 - **Offline:** the current plan keeps working from the last check. Plans, prices, restore and AI helpers need a connection. Other changes save on the phone, sync later and count toward the limit then.
 - **Two phones offline:** if syncing puts someone over a limit, keep everything.
@@ -125,13 +138,15 @@ Designed and approved on January 1, 2027, in [Figma, Version 3](https://www.figm
 - [x] Virtual Library and Talk It Through limits
 - [x] Optional AI: choosing, consent, settings, and Premium without it
 - [x] Your plan, restore, moving to a lower plan, and offline
+- [x] Mood history for every plan, and its link on Home
+- [x] Manifestation Journal after Premium ends. The 10-page limit and this message are already built on Android.
+- [x] Your plan in Profile
 
 Still open before development:
 
 - [ ] Time zone used for the 1st of the month, and how duplicated items count.
-- [ ] Where **Your plan** opens from. Suggested: Profile.
+- [ ] What mood history shows when someone checks in more than once in a day. The designs show one mood per day.
 - [ ] Whether people can export what they made when a plan ends.
-- [ ] Limit screens for mood history and the Manifestation Journal. The Manifestation Journal already has a page limit message.
 - [ ] Store product setup, localized prices and account-level entitlements on Android and iOS, including current subscribers. No unapproved price changes.
 - [ ] Server-side checks for limits and AI access, with no client-only bypass. Keep sensitive text out of analytics.
 - [ ] Split into platform, backend/billing, migration and QA issues, with shared test cases for Free, Ad-free, Premium, ended plans and no AI consent.
