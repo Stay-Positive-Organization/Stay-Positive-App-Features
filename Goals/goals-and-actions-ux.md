@@ -149,13 +149,13 @@ Figma is the source of truth for visuals.
 
 ## 5. Shared data
 
-Both apps read and write the same documents under `users/{uid}` in Firestore. This is the shape the iPhone app saves and the server checks ([rules](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/blob/main/firestore.rules)); Android uses the same one. Days are `yyyy-MM-dd` text without a time, moments are milliseconds. Leave out a field that has no value.
+Both apps read and write the same documents under `users/{uid}` in Firestore. This is the shape the iPhone app saves and the server checks ([rules](https://github.com/Stay-Positive-Organization/Stay-Positive-Kotlin-App/blob/main/firestore.rules)); Android uses the same one. Days are `yyyy-MM-dd` text without a time, moments are milliseconds. Leave out a field that has no value. When editing, keep the fields an app doesn't show or know yet, so one phone never erases what the other saved.
 
 **`goals/{goalId}`**
 
 | Field | Value |
 |---|---|
-| `title`, `category`, `purpose`, `affirmation` | Text. The title is required |
+| `title`, `category`, `purpose`, `affirmation`, `notes` | Text. The title is required. `notes` holds up to 4,000 characters |
 | `state` | `active`, `achieved` or `archived` |
 | `stateChangedOn`, `targetDate` | Day |
 | `milestones` | List of `id`, `title`, `kind` (`number` or `step`), `current`, `target`, `unit`, `updatedAt`, `reachedOn` (day) |
@@ -176,7 +176,7 @@ Both apps read and write the same documents under `users/{uid}` in Firestore. Th
 | `priority` | `none`, `high`, `medium` or `low` |
 | `minutes` | Whole number |
 | `activity` | `guided_prayer`, `bible_study`, `meditation`, `journal`, `mood_checkin` or `reset_routine` |
-| `steps` | List of `id`, `title` |
+| `steps` | List of `id`, `title`, `notes` |
 | `startDate` | Day |
 | `schedule` | `kind` (`once`, `daily`, `weekdays`, `weekends`, `weekly`, `custom_weeks`, `custom_months`), `interval`, `weekdays` (1 is Sunday), `monthDay`, `ends` (day) |
 | `hasReminder` | Yes or no. Never with `any` |
